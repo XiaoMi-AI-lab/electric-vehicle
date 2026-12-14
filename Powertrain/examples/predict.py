@@ -1,6 +1,6 @@
 """Run the released powertrain PENN on the bundled sample data.
 
-    python power/examples/predict.py --split test
+    python Powertrain/examples/predict.py --split test
 
 Prints the pooled and per-segment RMSE of the drive power (front + rear motor)
 and writes the predictions of every segment to ``predictions_<split>.csv``.

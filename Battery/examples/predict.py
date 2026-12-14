@@ -1,6 +1,6 @@
 """Run the released battery PENN on the bundled sample data.
 
-    python battery/examples/predict.py --split test
+    python Battery/examples/predict.py --split test
 
 Each segment is rolled out open loop from its first measured state, driven only
 by the measured current, coolant inlet temperature, pump flow, vehicle speed and

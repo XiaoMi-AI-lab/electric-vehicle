@@ -14,14 +14,15 @@ https://creativecommons.org/licenses/by-nc/4.0/
 
 This data license applies to artifacts such as:
 
-- files below `battery/data/`, `power/data/`, `power/assets/`, and `rl/inputs/`,
-  including public CSV datasets, model weights, motor-efficiency maps,
+- files below `Battery/data/`, `Powertrain/data/`, `Powertrain/assets/`, and
+  `RL/inputs/`, including public CSV datasets, motor-efficiency maps,
   heat-pump tables, and the CLTC/WLTC drive cycle;
+- released model weights and checkpoints below `Battery/models/`,
+  `Powertrain/models/`, and `RL/models/`, including `*.keras`, `*.npz`, `*.zip`,
+  and `*.pkl` files;
 - validation workbooks and compact reference data below
   `Thermal management system/vehicle_thermal_management/`;
 - `*.csv`, `*.xlsx`, and `*.mat` files unless another notice says otherwise;
-- future model weights only when the file or accompanying documentation states
-  that this license applies; and
 - benchmark tables and validation reports.
 
 ## Exclusions
@@ -33,9 +34,9 @@ This data license also does not relicense third-party content. In particular,
 MathWorks-origin or MathWorks-derived MATLAB/Simulink assets remain subject to
 their original license terms and applicable MathWorks product licenses. Use and
 redistribution of those assets require compliance with the applicable MathWorks
-terms. See `Thermal management system/vehicle_thermal_management/NOTICE.md` and
-the module documentation in `battery/README.md`, `power/README.md`, and
-`rl/README.md`.
+terms. See `Thermal management system/vehicle_thermal_management/docs/NOTICE.md` and
+the module documentation in `Battery/README.md`, `Powertrain/README.md`, and
+`RL/README.md`.
 
 ## Attribution
 

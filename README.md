@@ -1,24 +1,23 @@
 # Vehicle Power Control
 
-[Chinese](README_zh-CN.md)
+[简体中文](README_zh-CN.md)
 
 Vehicle Power Control is a research repository for electric-vehicle thermal
-management, powertrain and battery physics-enhanced neural networks (PENNs),
-heat-pump performance lookup, and reinforcement-learning-based thermal and
-energy control.
+management, battery and powertrain physics-enhanced neural networks (PENNs),
+and reinforcement-learning-based energy and thermal control. It contains four
+independently runnable modules:
 
-The repository combines two release areas:
-
-- `Thermal management system/vehicle_thermal_management/`: MATLAB/Simulink reference models for
-  vehicle cooling and heating scenarios.
-- `battery/`, `power/`, and `rl/`: the Python research stack, with the battery
-  PENN, the powertrain PENN, and the coupled PENN-DDPG energy-management
-  environment.
+| Module | Directory | Contents |
+| --- | --- | --- |
+| Thermal management | `Thermal management system/` | MATLAB/Simulink cooling and heating models, multi-condition COP calculation, and validated COP interface workbooks |
+| Battery | `Battery/` | Electrothermal battery PENN, released Keras weights, and a 5,000-record sample |
+| Powertrain | `Powertrain/` | Dual-motor power and coolant-temperature PENN, released weights, efficiency maps, and a 5,000-record sample |
+| RL | `RL/` | Coupled 1 Hz vehicle simulation environment and six released PENN-DDPG policies for cold and hot scenarios |
 
 This is research software. It is not production vehicle-control software and
 must not be deployed on a vehicle or used for safety-critical decisions.
 
-## Repository Layout
+## Repository layout
 
 ```text
 .
@@ -28,60 +27,94 @@ must not be deployed on a vehicle or used for safety-critical decisions.
 |-- DATA_LICENSE.md
 |-- requirements-python.txt
 |-- Thermal management system/
+|   |-- README.md
 |   `-- vehicle_thermal_management/
-|       |-- README.md
-|       |-- *.slx
-|       |-- *.m
-|       `-- results/
-|-- battery/
+|       |-- models/
+|       |-- scripts/
+|       |-- docs/
+|       `-- COP_agent_*.xlsx
+|-- Battery/
 |   |-- README.md
+|   |-- src/
+|   |-- models/
 |   |-- data/
 |   |-- examples/
-|   |-- models/
-|   |-- src/
 |   `-- train.py
-|-- power/
+|-- Powertrain/
 |   |-- README.md
-|   |-- assets/
+|   |-- src/
+|   |-- models/
+|   |-- assets/motor_maps/
 |   |-- data/
 |   |-- examples/
-|   |-- models/
-|   |-- src/
 |   `-- train.py
-`-- rl/
+`-- RL/
     |-- README.md
-    |-- examples/
+    |-- env.py
+    |-- penn_models.py
+    |-- thermalvehicle.py
     |-- inputs/
     |-- models/
+    |-- examples/
     `-- train.py
 ```
 
-Module-level documentation:
+## Modules
 
-- [MATLAB thermal-management models](Thermal%20management%20system/README.md)
-- [Battery PENN](battery/README.md)
-- [Powertrain PENN](power/README.md)
-- [RL controller](rl/README.md)
+### Thermal management (`Thermal management system/`)
+
+MATLAB/Simulink reference models for vehicle cooling and heating, validated
+with MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. The module includes
+`cooling.slx` and `heating.slx`, single-run and batch scripts, a first-run
+verification script, a condition-table template, and the final
+`COP_agent_cooling.xlsx` / `COP_agent_heating.xlsx` interface workbooks.
+
+`run_vehicle_table.m` evaluates one cooling or heating condition per CSV row and
+computes `COP = |Q| / |Power_comp|` over the final averaging window; it can
+export candidate COP maps as workbooks. See the
+[module README](Thermal%20management%20system/README.md).
+
+### Battery (`Battery/`)
+
+A physics-embedded neural network that predicts pack terminal voltage,
+temperature, coolant outlet temperature, and SOC at 1 Hz. A first-order
+equivalent circuit and a lumped thermal balance run in the forward pass; four
+small MLP heads supply bounded electrical and thermal parameters. Released
+weights are in `Battery/models/battery_penn/model.keras`, and the sample
+contains 5,000 one-second records in four segments. See
+[Battery/README.md](Battery/README.md).
+
+### Powertrain (`Powertrain/`)
+
+A dual-motor PENN that predicts front and rear motor electrical power and the
+two motor-coolant outlet temperatures at 1 Hz. It corrects bench-calibrated
+efficiency maps inside a physical layer and adds a two-node lumped coolant
+model per motor. Released weights, four efficiency maps, and a 5,000-record,
+22-segment sample are included. See [Powertrain/README.md](Powertrain/README.md).
+
+### RL (`RL/`)
+
+A Gymnasium environment (`ThermoDriveEnv`) coupling the battery and powertrain
+PENNs, coolant circuits, heat-pump/PTC module, and longitudinal vehicle
+dynamics at 1 Hz over the 3,600 s CLTC + WLTC cycle. The DDPG agent controls PTC
+power, heat-pump thermal power, coolant-circuit mode, and coolant flow, and a
+deterministic safety layer enforces flow, compressor lock, capacity, and
+temperature limits. Six released checkpoints cover the cold (`-10 °C`) and hot
+(`45 °C`) scenarios with seeds 40, 41, and 42. See [RL/README.md](RL/README.md).
 
 ## Requirements
 
 ### MATLAB
 
-- MATLAB R2024b Update 6 or compatible version
-- Simulink
-- Simscape
-- Simscape Fluids
+- MATLAB R2024b or compatible version
+- Simulink, Simscape, and Simscape Fluids
 
-Using the Simulink models requires valid licenses for the required MathWorks
-products.
+Using the Simulink models requires valid MathWorks product licenses.
 
 ### Python
 
-The Python environment is defined by `requirements-python.txt`. The `.keras`
-checkpoints in `battery/` and `power/` use TensorFlow 2.15, while the RL
-environment runs on PyTorch and Stable-Baselines3.
-
-Install Python dependencies from the repository root:
+Python 3.10 or 3.11 is recommended. Install the dependencies from the
+repository root:
 
 ```bash
 python3 -m venv .venv
@@ -96,59 +129,60 @@ On Windows PowerShell, activate with:
 .venv\Scripts\Activate.ps1
 ```
 
-`requirements-python.txt` lists all Python dependencies for the three modules.
+`Battery/` and `Powertrain/` use TensorFlow 2.15 for the released `.keras`
+checkpoints. `RL/` uses PyTorch and Stable-Baselines3 and evaluates exported
+NumPy weights, so it does not start TensorFlow.
 
-## Quick Start
+## Quick start
 
-### Validate the MATLAB Models
-
-Open MATLAB, switch to the module directory, and run:
+### Validate the MATLAB models
 
 ```matlab
 cd 'Thermal management system/vehicle_thermal_management'
-evtm_setup
-verify_models(1)
-```
-
-Run short simulations:
-
-```matlab
+[projectDir, runtimeDir] = evtm_setup();
+results = verify_models(1);
 outCooling = run_cooling(10);
 outHeating = run_heating(10);
 ```
 
-### Run the Released PENN Models
+### Run the released PENN models
 
 ```bash
-python power/examples/predict.py --split test
-python battery/examples/predict.py --split test
+python Battery/examples/predict.py --split test
+python Powertrain/examples/predict.py --split test
 ```
 
-### Evaluate the PENN-DDPG Controller
+### Evaluate the PENN-DDPG controller
 
 ```bash
-python rl/examples/evaluate_ddpg.py --scenario low
-python rl/examples/evaluate_ddpg.py --scenario high
+python RL/examples/evaluate_ddpg.py --scenario low
+python RL/examples/evaluate_ddpg.py --scenario high
 ```
 
-`low` and `high` select the cold and hot ambient scenarios.
+`low` is the cold scenario (`-10 °C`) and `high` the hot scenario (`45 °C`).
+Each run evaluates the three released seeds against the expert controller and
+the expert controller with optimal torque split.
 
-## Data and Artifacts
+## Data and artifacts
 
-The Python release includes a compact anonymised public dataset under
-`battery/data/` and `power/data/`, motor-efficiency maps under `power/assets/`,
-and the heat-pump and drive-cycle inputs under `rl/inputs/`.
+- `Battery/data/`: 5,000 one-second battery records in four segments.
+- `Powertrain/data/`: 5,000 one-second powertrain records in 22 segments.
+- `Powertrain/assets/motor_maps/`: front/rear drive/brake efficiency maps.
+- `RL/inputs/`: CLTC/WLTC cycle, compressor map, and motor maps.
+- `RL/models/`: six PENN-DDPG checkpoints, NumPy PENN weights, and
+  `vecnormalize.pkl` statistics.
 
-The MATLAB release includes source Simulink models, MATLAB setup and simulation
-scripts, vehicle-speed scenario data, and a compact validation workbook.
+The sample data are anonymised: vehicle identifiers are replaced by pseudonyms,
+timestamps are renumbered, and calendar dates are shifted by a per-vehicle
+offset. The full fleet dataset is proprietary and is not released.
 
-Generated training outputs, checkpoints, logs, TensorBoard runs, MATLAB caches,
-and local simulation exports are excluded by `.gitignore`.
+Generated outputs, run directories, caches, and local prediction files are
+excluded by `.gitignore`.
 
-## Known Limitations
+## Known limitations
 
-- The public sample dataset is intentionally small and supports reproducibility
-  and smoke tests, not production-quality accuracy claims.
+- The public sample supports reproducibility and smoke tests, not
+  production-quality accuracy claims.
 - The reduced-order RL plant is an experimental control environment, not a
   validated digital twin.
 - The MATLAB/Simulink models are reference research assets and require valid
@@ -158,15 +192,13 @@ and local simulation exports are excluded by `.gitignore`.
 
 ## License
 
-- Source code and documentation are licensed under the MIT License. See
-  [LICENSE](LICENSE).
-- Data files, model artifacts, maps, reports, and validation workbooks are
-  released for non-commercial research use under CC BY-NC 4.0. See
+- Source code and documentation: MIT License. See [LICENSE](LICENSE).
+- Data files, model weights, efficiency maps, COP workbooks, and benchmark
+  artifacts: CC BY-NC 4.0 for non-commercial research use. See
   [DATA_LICENSE.md](DATA_LICENSE.md).
-- Third-party and provenance information is recorded in
-  [Thermal management system/vehicle_thermal_management/NOTICE.md](Thermal%20management%20system/vehicle_thermal_management/NOTICE.md)
-  and the module documentation in `battery/README.md`, `power/README.md`, and
-  `rl/README.md`.
+- Third-party and provenance information:
+  [Thermal management system/vehicle_thermal_management/docs/NOTICE.md](Thermal%20management%20system/vehicle_thermal_management/docs/NOTICE.md)
+  and the module READMEs.
 
 The license files and module-level notices control over this summary.
 
@@ -176,5 +208,5 @@ If this repository is used in academic or technical work, please cite it as:
 
 ```text
 Xiaomi Corporation. Vehicle Power Control: Vehicle Thermal Management,
-Powertrain/Battery PENN Models, Heat-Pump Maps, and RL Thermal Control. 2026.
+Battery and Powertrain PENN Models, and RL Energy Management. 2026.
 ```

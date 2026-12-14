@@ -42,7 +42,7 @@ predictions_*.csv
 *.ckpt
 
 # Released RL normalization statistics
-!rl/models/**/*.pkl
+!RL/models/**/*.pkl
 
 # MATLAB and Simulink generated files
 slprj/

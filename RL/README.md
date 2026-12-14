@@ -1,4 +1,4 @@
-# PENN-DDPG energy and thermal management (`rl`)
+# PENN-DDPG energy and thermal management (`RL`)
 
 Coupled electric-vehicle simulation environment, rule-based controllers, and
 training / evaluation scripts for the PENN-DDPG controller described in the

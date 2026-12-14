@@ -1,7 +1,7 @@
 """Evaluate the released PENN-DDPG policies (seeds 40, 41, 42) against the expert baseline.
 
-    python rl/examples/evaluate_ddpg.py --scenario low
-    python rl/examples/evaluate_ddpg.py --scenario high
+    python RL/examples/evaluate_ddpg.py --scenario low
+    python RL/examples/evaluate_ddpg.py --scenario high
 
 Runs the three released DDPG seeds, the expert rule-based controller and the
 expert thermal rules combined with the per-second optimal torque split on the
