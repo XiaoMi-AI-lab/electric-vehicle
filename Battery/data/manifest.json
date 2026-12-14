@@ -38,7 +38,6 @@
     "TmRteOut_AmbTEstimd"
    ],
    "pseudonym": "VEH0001",
-   "date_shift_days": 7,
    "source_rows": [
     0,
     2681
@@ -66,7 +65,6 @@
     "TmRteOut_AmbTEstimd"
    ],
    "pseudonym": "VEH0002",
-   "date_shift_days": 14,
    "source_rows": [
     0,
     319
@@ -94,7 +92,6 @@
     "TmRteOut_AmbTEstimd"
    ],
    "pseudonym": "VEH0003",
-   "date_shift_days": 21,
    "source_rows": [
     0,
     1000
@@ -122,7 +119,6 @@
     "TmRteOut_AmbTEstimd"
    ],
    "pseudonym": "VEH0004",
-   "date_shift_days": 28,
    "source_rows": [
     0,
     1000

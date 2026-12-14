@@ -11,7 +11,7 @@ one day, so segments never share rows.
 | test | 5 | 1,000 |
 
 `{split}_files.txt` lists the files of each split (paths relative to this
-directory). `manifest.json` records the row count, pseudonym and date shift of
+directory). `manifest.json` records the row count and vehicle pseudonym of
 every segment.
 
 ## Anonymisation
@@ -25,7 +25,8 @@ every segment.
   original ones.
 * `ts` and `row_num` are both renumbered 1..N within each segment, so the
   original recording index and the original time base are not recoverable.
-* The internal vehicle identifier (`vid`) is dropped.
+* The internal vehicle identifier (`vid`) and vehicle configuration code are
+  dropped.
 
 ## Columns
 
@@ -44,7 +45,7 @@ Vehicle CAN signal names, unchanged:
 | `FrntMotCooltCircFlowEstimd`, `ReMotCooltCircFlowEstimd` | estimated coolant flow | L/min |
 | `AgsaActPosn` | active grille shutter position | % |
 | `Bcpmstcylp`, `mstcylpcmp` | brake master-cylinder pressure | bar |
-| `prsntloaddata`, `vcudrvmodrgnlvlsts`, `yawrate`, `pinionsteeragl`, `configurationlevel` | auxiliary vehicle signals | - |
+| `prsntloaddata`, `vcudrvmodrgnlvlsts`, `yawrate`, `pinionsteeragl` | auxiliary vehicle signals | - |
 
 Motor electrical power is not stored: it follows from current times voltage
 (`P = U I`), and the model card records the convention.

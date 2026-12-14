@@ -10,7 +10,7 @@
 | test | 1 | 1,000 |
 
 `{split}_files.txt` lists the files of each split. `manifest.json` records the
-row count, pseudonym and date shift of every segment.
+row count and vehicle pseudonym of every segment.
 
 ## Anonymisation
 

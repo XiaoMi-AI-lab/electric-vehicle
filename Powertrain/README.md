@@ -82,7 +82,7 @@ From `Powertrain/` (or prefix paths with `Powertrain/` from the repository root)
 
 ```bash
 python examples/predict.py --split test
-python train.py --epochs 2 --batch-size 64 --cpu --output-dir outputs/demo
+python train.py --rear-history --epochs 2 --batch-size 64 --cpu --output-dir outputs/demo
 ```
 
 Expected `--split test` summary on the bundled 5-segment sample (1,000 rows):

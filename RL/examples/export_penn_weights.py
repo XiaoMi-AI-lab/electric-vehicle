@@ -80,6 +80,11 @@ def build_power_npz(run_dir: Path) -> dict[str, np.ndarray]:
     }
     arrays = _export_chain(model, specs)
     physics = cfg["physics"]
+    if not int(physics.get("rear_history", 0)) or arrays["rear_W0"].shape[0] != 14:
+        raise ValueError(
+            f"RL PowerPENN expects a 14-input rear branch trained with --rear-history "
+            f"(got rear_W0 shape {arrays['rear_W0'].shape})."
+        )
     for key in ("power_0_min", "power_0_span", "power_1_min", "power_1_span"):
         arrays[key] = np.asarray(norm[key], dtype=np.float64)
     arrays["eta_min"] = np.float64(physics["eta_min"])
