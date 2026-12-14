@@ -17,7 +17,7 @@ This data license applies to artifacts such as:
 - files below `python/data/`, including public CSV datasets, quality reports,
   COP workbooks, motor-efficiency maps, and the CLTC/WLTC drive cycle;
 - validation workbooks and compact reference data below
-  `matlab/vehicle_thermal_management/`;
+  `Thermal management system/vehicle_thermal_management/`;
 - `*.csv`, `*.xlsx`, and `*.mat` files unless another notice says otherwise;
 - future model weights only when the file or accompanying documentation states
   that this license applies; and
@@ -32,7 +32,7 @@ This data license also does not relicense third-party content. In particular,
 MathWorks-origin or MathWorks-derived MATLAB/Simulink assets remain subject to
 their original license terms and applicable MathWorks product licenses. Use and
 redistribution of those assets require compliance with the applicable MathWorks
-terms. See `matlab/vehicle_thermal_management/NOTICE.md` and `python/NOTICE.md`.
+terms. See `Thermal management system/vehicle_thermal_management/NOTICE.md` and `python/NOTICE.md`.
 
 ## Attribution
 

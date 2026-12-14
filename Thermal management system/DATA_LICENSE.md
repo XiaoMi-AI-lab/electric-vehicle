@@ -19,7 +19,7 @@ This data license applies to artifacts such as:
 
 ## Exclusions
 
-This data license does not relicense third-party content. In particular, MathWorks-origin or MathWorks-derived Simulink assets remain subject to their original license terms and applicable MathWorks product licenses. See `matlab/vehicle_thermal_management/docs/NOTICE.md`.
+This data license does not relicense third-party content. In particular, MathWorks-origin or MathWorks-derived Simulink assets remain subject to their original license terms and applicable MathWorks product licenses. See `Thermal management system/vehicle_thermal_management/docs/NOTICE.md`.
 
 ## Attribution
 

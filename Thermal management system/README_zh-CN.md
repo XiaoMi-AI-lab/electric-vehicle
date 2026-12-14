@@ -4,37 +4,37 @@
 
 本 README 只说明 MATLAB/Simulink 热管理交付内容：制冷、制热模型，运行脚本，验证记录，以及最终 COP 接口表。热管理交付包不包含也不运行电池或电驱模型。
 
-已验证环境：MATLAB R2024b、Simulink、Simscape 和 Simscape Fluids。下文路径均相对于分支根目录，所有 MATLAB 操作都从 `matlab/vehicle_thermal_management/` 开始。
+已验证环境：MATLAB R2024b、Simulink、Simscape 和 Simscape Fluids。下文路径均相对于分支根目录，所有 MATLAB 操作都从 `Thermal management system/vehicle_thermal_management/` 开始。
 
 ## 1. 模型和文件
 
 | 文件 | 何时使用 | 用途 |
 | --- | --- | --- |
-| `matlab/vehicle_thermal_management/evtm_setup.m` | 第一步运行 | 检查必要软件和文件，将 `models/`、`scripts/` 加入 MATLAB 路径，并把 Simulink 生成文件放到只含 ASCII 字符的临时路径 |
-| `matlab/vehicle_thermal_management/models/cooling.slx` | 制冷仿真 | 制冷 Simulink/Simscape 模型 |
-| `matlab/vehicle_thermal_management/scripts/run_cooling.m` | 单次制冷运行 | 初始化运行环境并执行 `cooling.slx`，不需要手动打开模型 |
-| `matlab/vehicle_thermal_management/models/heating.slx` | 制热仿真 | 制热 Simulink/Simscape 模型 |
-| `matlab/vehicle_thermal_management/scripts/run_heating.m` | 单次制热运行 | 初始化运行环境并执行 `heating.slx`，不需要手动打开模型 |
-| `matlab/vehicle_thermal_management/models/thermal_params.m` | 两个模型工作区自动加载 | 模型参数文件；不要单独运行 |
-| `matlab/vehicle_thermal_management/models/vehicle_speed.mat` | 两个 Signal Editor 模块读取 | 内置 `ZeroSpeed` 和 `DriveCycle` 车速数据 |
-| `matlab/vehicle_thermal_management/models/thermal_scenario.m` | 从已打开的模型中调用 | 应用 `drive cycle`、`cool down` 或 `cold weather` 预设；批处理脚本不会自动调用 |
-| `matlab/vehicle_thermal_management/scripts/verify_models.m` | 首次运行检查 | 短时仿真两个模型，确认它们能否成功启动 |
-| `matlab/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` | 多工况运行前 | 工况输入模板，每行填写一个制冷或制热工况 |
-| `matlab/vehicle_thermal_management/scripts/run_vehicle_table.m` | 多工况计算 | 读取工况 CSV，选择制冷或制热模型，逐行运行并计算 COP |
-| `matlab/vehicle_thermal_management/scripts/export_cop_maps.m` | 由 `run_vehicle_table.m` 调用 | 将计算点转换为候选制冷、制热 COP 表；通常不要单独调用 |
-| `matlab/vehicle_thermal_management/COP_agent_cooling.xlsx` | 最终制冷交付 | 已验证的制冷 COP 接口表；它不是 SLX 输入 |
-| `matlab/vehicle_thermal_management/COP_agent_heating.xlsx` | 最终制热交付 | 已验证的制热 COP 接口表；它不是 SLX 输入 |
-| `matlab/vehicle_thermal_management/docs/TEST_REPORT.md` | 验证完成后 | 模型启动、批处理和最终 COP 表验证记录 |
-| `matlab/vehicle_thermal_management/docs/NOTICE.md` | 使用或分发时 | MathWorks 衍生模型的来源和许可说明 |
+| `Thermal management system/vehicle_thermal_management/evtm_setup.m` | 第一步运行 | 检查必要软件和文件，将 `models/`、`scripts/` 加入 MATLAB 路径，并把 Simulink 生成文件放到只含 ASCII 字符的临时路径 |
+| `Thermal management system/vehicle_thermal_management/models/cooling.slx` | 制冷仿真 | 制冷 Simulink/Simscape 模型 |
+| `Thermal management system/vehicle_thermal_management/scripts/run_cooling.m` | 单次制冷运行 | 初始化运行环境并执行 `cooling.slx`，不需要手动打开模型 |
+| `Thermal management system/vehicle_thermal_management/models/heating.slx` | 制热仿真 | 制热 Simulink/Simscape 模型 |
+| `Thermal management system/vehicle_thermal_management/scripts/run_heating.m` | 单次制热运行 | 初始化运行环境并执行 `heating.slx`，不需要手动打开模型 |
+| `Thermal management system/vehicle_thermal_management/models/thermal_params.m` | 两个模型工作区自动加载 | 模型参数文件；不要单独运行 |
+| `Thermal management system/vehicle_thermal_management/models/vehicle_speed.mat` | 两个 Signal Editor 模块读取 | 内置 `ZeroSpeed` 和 `DriveCycle` 车速数据 |
+| `Thermal management system/vehicle_thermal_management/models/thermal_scenario.m` | 从已打开的模型中调用 | 应用 `drive cycle`、`cool down` 或 `cold weather` 预设；批处理脚本不会自动调用 |
+| `Thermal management system/vehicle_thermal_management/scripts/verify_models.m` | 首次运行检查 | 短时仿真两个模型，确认它们能否成功启动 |
+| `Thermal management system/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` | 多工况运行前 | 工况输入模板，每行填写一个制冷或制热工况 |
+| `Thermal management system/vehicle_thermal_management/scripts/run_vehicle_table.m` | 多工况计算 | 读取工况 CSV，选择制冷或制热模型，逐行运行并计算 COP |
+| `Thermal management system/vehicle_thermal_management/scripts/export_cop_maps.m` | 由 `run_vehicle_table.m` 调用 | 将计算点转换为候选制冷、制热 COP 表；通常不要单独调用 |
+| `Thermal management system/vehicle_thermal_management/COP_agent_cooling.xlsx` | 最终制冷交付 | 已验证的制冷 COP 接口表；它不是 SLX 输入 |
+| `Thermal management system/vehicle_thermal_management/COP_agent_heating.xlsx` | 最终制热交付 | 已验证的制热 COP 接口表；它不是 SLX 输入 |
+| `Thermal management system/vehicle_thermal_management/docs/TEST_REPORT.md` | 验证完成后 | 模型启动、批处理和最终 COP 表验证记录 |
+| `Thermal management system/vehicle_thermal_management/docs/NOTICE.md` | 使用或分发时 | MathWorks 衍生模型的来源和许可说明 |
 
-`matlab/vehicle_thermal_management/.gitattributes` 用于保护二进制模型和数据文件，`matlab/vehicle_thermal_management/.gitignore` 用于排除生成的缓存、用户复制的输入 CSV 和计算结果。二者都不需要在 MATLAB 中运行。
+`Thermal management system/vehicle_thermal_management/.gitattributes` 用于保护二进制模型和数据文件，`Thermal management system/vehicle_thermal_management/.gitignore` 用于排除生成的缓存、用户复制的输入 CSV 和计算结果。二者都不需要在 MATLAB 中运行。
 
 ## 2. 第一次运行和模型验证
 
 1. 在 MATLAB 中从仓库根目录运行以下命令。命令会复制初始化检查需要的两份已发布 COP 接口表，并切换到模型目录。
 
    ```matlab
-   modelDir = fullfile(pwd, 'matlab', 'vehicle_thermal_management');
+   modelDir = fullfile(pwd, 'Thermal management system', 'vehicle_thermal_management');
    copDir = fullfile(pwd, 'python', 'data', 'public_dataset_10k');
    copFiles = {'COP_agent_cooling.xlsx', 'COP_agent_heating.xlsx'};
 
@@ -82,11 +82,11 @@
 
    两个模型都会加载 `models/thermal_params.m`；Signal Editor 模块读取 `models/vehicle_speed.mat`；模型中的工况链接调用 `models/thermal_scenario.m`。
 
-已完成的验证证据见 [`matlab/vehicle_thermal_management/docs/TEST_REPORT.md`](./vehicle_thermal_management/docs/TEST_REPORT.md)。
+已完成的验证证据见 [`Thermal management system/vehicle_thermal_management/docs/TEST_REPORT.md`](./vehicle_thermal_management/docs/TEST_REPORT.md)。
 
 ## 3. 制冷、制热多工况计算
 
-1. 将 `matlab/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` 复制为 `matlab/vehicle_thermal_management/inputs/vehicle_conditions.csv`。
+1. 将 `Thermal management system/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` 复制为 `Thermal management system/vehicle_thermal_management/inputs/vehicle_conditions.csv`。
 2. 打开复制后的 CSV，不要修改列名。
 
    - 必填列：`mode`、`ambient_temp_degC`。
@@ -96,7 +96,7 @@
    - 温度单位为 °C，换热量和功率单位为 W，时间单位为 s。
 
 3. 如果只做运行通路检查，可设置 `stop_time_s = 10`、`settle_window_s = 5`。生成交付候选数据时，必须使用经过验证的仿真时间和平均窗口。
-4. 在 Excel 中关闭 CSV，然后从 `matlab/vehicle_thermal_management/` 在 MATLAB 中运行：
+4. 在 Excel 中关闭 CSV，然后从 `Thermal management system/vehicle_thermal_management/` 在 MATLAB 中运行：
 
    ```matlab
    [projectDir, runtimeDir] = evtm_setup();
@@ -115,9 +115,9 @@
 
 | 生成文件 | 内容 |
 | --- | --- |
-| `matlab/vehicle_thermal_management/results/generated/thermal_cop_points.csv` | 每个输入工况一行：模式、温度、有效换热量、压缩机功率、COP 和平均窗口信息 |
-| `matlab/vehicle_thermal_management/results/generated/COP_candidate_cooling.xlsx` | 输入包含制冷行时生成的候选制冷表 |
-| `matlab/vehicle_thermal_management/results/generated/COP_candidate_heating.xlsx` | 输入包含制热行时生成的候选制热表 |
+| `Thermal management system/vehicle_thermal_management/results/generated/thermal_cop_points.csv` | 每个输入工况一行：模式、温度、有效换热量、压缩机功率、COP 和平均窗口信息 |
+| `Thermal management system/vehicle_thermal_management/results/generated/COP_candidate_cooling.xlsx` | 输入包含制冷行时生成的候选制冷表 |
+| `Thermal management system/vehicle_thermal_management/results/generated/COP_candidate_heating.xlsx` | 输入包含制热行时生成的候选制热表 |
 
 候选表结构：A1 为空，第一行为带符号换热量（制冷为负、制热为正），第一列为环境温度，表格主体为 COP。
 

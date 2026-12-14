@@ -9,7 +9,7 @@ energy control.
 
 The repository combines two release areas:
 
-- `matlab/vehicle_thermal_management/`: MATLAB/Simulink reference models for
+- `Thermal management system/vehicle_thermal_management/`: MATLAB/Simulink reference models for
   vehicle cooling and heating scenarios.
 - `python/`: a reproducible Python research stack with public sample data,
   powertrain PENN, battery PENN, heat-pump COP lookup, and TD3 control.
@@ -26,7 +26,7 @@ must not be deployed on a vehicle or used for safety-critical decisions.
 |-- LICENSE
 |-- DATA_LICENSE.md
 |-- requirements-python.txt
-|-- matlab/
+|-- Thermal management system/
 |   `-- vehicle_thermal_management/
 |       |-- README.md
 |       |-- *.slx
@@ -46,7 +46,7 @@ must not be deployed on a vehicle or used for safety-critical decisions.
 
 Module-level documentation:
 
-- [MATLAB thermal-management models](matlab/vehicle_thermal_management/README.md)
+- [MATLAB thermal-management models](Thermal%20management%20system/README.md)
 - [Python research stack](python/README.md)
 - [Powertrain PENN](python/powertrain_penn/README.md)
 - [Battery PENN](python/battery_penn/README.md)
@@ -96,7 +96,7 @@ installation from the repository root.
 Open MATLAB, switch to the module directory, and run:
 
 ```matlab
-cd matlab/vehicle_thermal_management
+cd 'Thermal management system/vehicle_thermal_management'
 evtm_setup
 verify_models(1)
 ```
@@ -184,7 +184,7 @@ and local simulation exports are excluded by `.gitignore`.
   released for non-commercial research use under CC BY-NC 4.0. See
   [DATA_LICENSE.md](DATA_LICENSE.md).
 - Third-party and provenance information is recorded in
-  [matlab/vehicle_thermal_management/NOTICE.md](matlab/vehicle_thermal_management/NOTICE.md)
+  [Thermal management system/vehicle_thermal_management/NOTICE.md](Thermal%20management%20system/vehicle_thermal_management/NOTICE.md)
   and [python/NOTICE.md](python/NOTICE.md).
 
 The license files and module-level notices control over this summary.

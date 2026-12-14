@@ -7,7 +7,7 @@ Vehicle Power Control 是一个面向电动汽车热管理、动力总成与电�
 
 本仓库包含两个发布部分：
 
-- `matlab/vehicle_thermal_management/`：整车制冷、制热场景的 MATLAB/Simulink
+- `Thermal management system/vehicle_thermal_management/`：整车制冷、制热场景的 MATLAB/Simulink
   热管理参考模型。
 - `python/`：可复现的 Python 研究代码，包括公开样例数据、动力总成 PENN、电池 PENN、
   热泵 COP 查询和 TD3 控制环境。
@@ -23,7 +23,7 @@ Vehicle Power Control 是一个面向电动汽车热管理、动力总成与电�
 |-- LICENSE
 |-- DATA_LICENSE.md
 |-- requirements-python.txt
-|-- matlab/
+|-- Thermal management system/
 |   `-- vehicle_thermal_management/
 |       |-- README.md
 |       |-- *.slx
@@ -43,7 +43,7 @@ Vehicle Power Control 是一个面向电动汽车热管理、动力总成与电�
 
 模块文档：
 
-- [MATLAB 整车热管理模型](matlab/vehicle_thermal_management/README.md)
+- [MATLAB 整车热管理模型](Thermal%20management%20system/README.md)
 - [Python 研究代码](python/README.md)
 - [动力总成 PENN](python/powertrain_penn/README.md)
 - [电池 PENN](python/battery_penn/README.md)
@@ -91,7 +91,7 @@ Windows PowerShell 激活命令：
 打开 MATLAB，切换到模块目录并运行：
 
 ```matlab
-cd matlab/vehicle_thermal_management
+cd 'Thermal management system/vehicle_thermal_management'
 evtm_setup
 verify_models(1)
 ```
@@ -172,7 +172,7 @@ MATLAB 部分包含 Simulink 模型、MATLAB 设置与仿真脚本、车速场�
 - 数据文件、模型产物、Map、报告和验证工作簿：按 CC BY-NC 4.0 授权用于非商业研究，
   见 [DATA_LICENSE.md](DATA_LICENSE.md)。
 - 第三方来源与说明见
-  [matlab/vehicle_thermal_management/NOTICE.md](matlab/vehicle_thermal_management/NOTICE.md)
+  [Thermal management system/vehicle_thermal_management/NOTICE.md](Thermal%20management%20system/vehicle_thermal_management/NOTICE.md)
   和 [python/NOTICE.md](python/NOTICE.md)。
 
 许可证文件和模块级 notice 优先于本页摘要。

@@ -4,37 +4,37 @@
 
 This README covers only the MATLAB/Simulink thermal-management delivery: the cooling and heating models, their run scripts, validation record, and the final COP interface workbooks. The thermal-management package does not contain or run battery or electric-drive models.
 
-Validated environment: MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. All paths below are relative to the branch root, and all MATLAB operations start in `matlab/vehicle_thermal_management/`.
+Validated environment: MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. All paths below are relative to the branch root, and all MATLAB operations start in `Thermal management system/vehicle_thermal_management/`.
 
 ## 1. Models and files
 
 | File | When it is used | Purpose |
 | --- | --- | --- |
-| `matlab/vehicle_thermal_management/evtm_setup.m` | Run first | Checks required products/files, adds `models/` and `scripts/` to the MATLAB path, and redirects generated Simulink files to a temporary ASCII-only path |
-| `matlab/vehicle_thermal_management/models/cooling.slx` | Cooling simulation | Cooling Simulink/Simscape model |
-| `matlab/vehicle_thermal_management/scripts/run_cooling.m` | Single cooling run | Initializes the package and runs `cooling.slx` without opening it manually |
-| `matlab/vehicle_thermal_management/models/heating.slx` | Heating simulation | Heating Simulink/Simscape model |
-| `matlab/vehicle_thermal_management/scripts/run_heating.m` | Single heating run | Initializes the package and runs `heating.slx` without opening it manually |
-| `matlab/vehicle_thermal_management/models/thermal_params.m` | Loaded by both model workspaces | Model parameters; do not run this file directly |
-| `matlab/vehicle_thermal_management/models/vehicle_speed.mat` | Read by both Signal Editor blocks | Built-in `ZeroSpeed` and `DriveCycle` vehicle-speed data |
-| `matlab/vehicle_thermal_management/models/thermal_scenario.m` | Called from the opened models | Applies the `drive cycle`, `cool down`, or `cold weather` preset; the batch runner does not call it automatically |
-| `matlab/vehicle_thermal_management/scripts/verify_models.m` | First-run check | Runs a short simulation of both models and reports whether each model starts successfully |
-| `matlab/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` | Before a multi-condition run | Template for one cooling or heating condition per row |
-| `matlab/vehicle_thermal_management/scripts/run_vehicle_table.m` | Multi-condition calculation | Reads the condition CSV, selects the cooling or heating model, runs every row, and calculates COP |
-| `matlab/vehicle_thermal_management/scripts/export_cop_maps.m` | Called by `run_vehicle_table.m` | Converts calculated points into candidate cooling/heating COP workbooks; normally do not call it directly |
-| `matlab/vehicle_thermal_management/COP_agent_cooling.xlsx` | Final cooling delivery | Validated cooling COP interface table; it is not an SLX input |
-| `matlab/vehicle_thermal_management/COP_agent_heating.xlsx` | Final heating delivery | Validated heating COP interface table; it is not an SLX input |
-| `matlab/vehicle_thermal_management/docs/TEST_REPORT.md` | After validation | Model-startup, batch-run, and final-workbook validation record |
-| `matlab/vehicle_thermal_management/docs/NOTICE.md` | Use or redistribution | Source and license notice for the MathWorks-derived models |
+| `Thermal management system/vehicle_thermal_management/evtm_setup.m` | Run first | Checks required products/files, adds `models/` and `scripts/` to the MATLAB path, and redirects generated Simulink files to a temporary ASCII-only path |
+| `Thermal management system/vehicle_thermal_management/models/cooling.slx` | Cooling simulation | Cooling Simulink/Simscape model |
+| `Thermal management system/vehicle_thermal_management/scripts/run_cooling.m` | Single cooling run | Initializes the package and runs `cooling.slx` without opening it manually |
+| `Thermal management system/vehicle_thermal_management/models/heating.slx` | Heating simulation | Heating Simulink/Simscape model |
+| `Thermal management system/vehicle_thermal_management/scripts/run_heating.m` | Single heating run | Initializes the package and runs `heating.slx` without opening it manually |
+| `Thermal management system/vehicle_thermal_management/models/thermal_params.m` | Loaded by both model workspaces | Model parameters; do not run this file directly |
+| `Thermal management system/vehicle_thermal_management/models/vehicle_speed.mat` | Read by both Signal Editor blocks | Built-in `ZeroSpeed` and `DriveCycle` vehicle-speed data |
+| `Thermal management system/vehicle_thermal_management/models/thermal_scenario.m` | Called from the opened models | Applies the `drive cycle`, `cool down`, or `cold weather` preset; the batch runner does not call it automatically |
+| `Thermal management system/vehicle_thermal_management/scripts/verify_models.m` | First-run check | Runs a short simulation of both models and reports whether each model starts successfully |
+| `Thermal management system/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` | Before a multi-condition run | Template for one cooling or heating condition per row |
+| `Thermal management system/vehicle_thermal_management/scripts/run_vehicle_table.m` | Multi-condition calculation | Reads the condition CSV, selects the cooling or heating model, runs every row, and calculates COP |
+| `Thermal management system/vehicle_thermal_management/scripts/export_cop_maps.m` | Called by `run_vehicle_table.m` | Converts calculated points into candidate cooling/heating COP workbooks; normally do not call it directly |
+| `Thermal management system/vehicle_thermal_management/COP_agent_cooling.xlsx` | Final cooling delivery | Validated cooling COP interface table; it is not an SLX input |
+| `Thermal management system/vehicle_thermal_management/COP_agent_heating.xlsx` | Final heating delivery | Validated heating COP interface table; it is not an SLX input |
+| `Thermal management system/vehicle_thermal_management/docs/TEST_REPORT.md` | After validation | Model-startup, batch-run, and final-workbook validation record |
+| `Thermal management system/vehicle_thermal_management/docs/NOTICE.md` | Use or redistribution | Source and license notice for the MathWorks-derived models |
 
-`matlab/vehicle_thermal_management/.gitattributes` protects the binary model/data files, and `matlab/vehicle_thermal_management/.gitignore` excludes generated caches, a user's copied input CSV, and generated results. Neither file is run in MATLAB.
+`Thermal management system/vehicle_thermal_management/.gitattributes` protects the binary model/data files, and `Thermal management system/vehicle_thermal_management/.gitignore` excludes generated caches, a user's copied input CSV, and generated results. Neither file is run in MATLAB.
 
 ## 2. First run and model validation
 
 1. In MATLAB, run the following from the repository root. This copies the released COP interface workbooks required by the setup check and selects the model directory.
 
    ```matlab
-   modelDir = fullfile(pwd, 'matlab', 'vehicle_thermal_management');
+   modelDir = fullfile(pwd, 'Thermal management system', 'vehicle_thermal_management');
    copDir = fullfile(pwd, 'python', 'data', 'public_dataset_10k');
    copFiles = {'COP_agent_cooling.xlsx', 'COP_agent_heating.xlsx'};
 
@@ -82,11 +82,11 @@ Validated environment: MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. A
 
    Both models load `models/thermal_params.m`; their Signal Editor blocks read `models/vehicle_speed.mat`; and the scenario links inside the models call `models/thermal_scenario.m`.
 
-Completed validation evidence is in [`matlab/vehicle_thermal_management/docs/TEST_REPORT.md`](./vehicle_thermal_management/docs/TEST_REPORT.md).
+Completed validation evidence is in [`Thermal management system/vehicle_thermal_management/docs/TEST_REPORT.md`](./vehicle_thermal_management/docs/TEST_REPORT.md).
 
 ## 3. Cooling and heating multi-condition calculation
 
-1. Copy `matlab/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` to `matlab/vehicle_thermal_management/inputs/vehicle_conditions.csv`.
+1. Copy `Thermal management system/vehicle_thermal_management/inputs/vehicle_conditions_template.csv` to `Thermal management system/vehicle_thermal_management/inputs/vehicle_conditions.csv`.
 2. Open the copied CSV and keep the column names unchanged.
 
    - Required columns: `mode`, `ambient_temp_degC`.
@@ -96,7 +96,7 @@ Completed validation evidence is in [`matlab/vehicle_thermal_management/docs/TES
    - Temperature is in °C, heat flow and power are in W, and time is in s.
 
 3. For a quick workflow check only, set `stop_time_s = 10` and `settle_window_s = 5`. Use validated simulation and averaging times when producing candidate delivery data.
-4. Close the CSV in Excel, then run in MATLAB from `matlab/vehicle_thermal_management/`:
+4. Close the CSV in Excel, then run in MATLAB from `Thermal management system/vehicle_thermal_management/`:
 
    ```matlab
    [projectDir, runtimeDir] = evtm_setup();
@@ -115,9 +115,9 @@ The condition CSV is not a vehicle-speed time series. The batch runner uses the 
 
 | Generated file | Meaning |
 | --- | --- |
-| `matlab/vehicle_thermal_management/results/generated/thermal_cop_points.csv` | One row per input condition: mode, temperature, useful heat flow, compressor power, COP, and averaging information |
-| `matlab/vehicle_thermal_management/results/generated/COP_candidate_cooling.xlsx` | Candidate cooling map, generated when cooling rows exist |
-| `matlab/vehicle_thermal_management/results/generated/COP_candidate_heating.xlsx` | Candidate heating map, generated when heating rows exist |
+| `Thermal management system/vehicle_thermal_management/results/generated/thermal_cop_points.csv` | One row per input condition: mode, temperature, useful heat flow, compressor power, COP, and averaging information |
+| `Thermal management system/vehicle_thermal_management/results/generated/COP_candidate_cooling.xlsx` | Candidate cooling map, generated when cooling rows exist |
+| `Thermal management system/vehicle_thermal_management/results/generated/COP_candidate_heating.xlsx` | Candidate heating map, generated when heating rows exist |
 
 Candidate-map layout: cell A1 is empty, the first row is signed heat flow (cooling negative, heating positive), the first column is ambient temperature, and the table body is COP.
 
