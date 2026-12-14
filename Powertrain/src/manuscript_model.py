@@ -5,6 +5,10 @@ Importing that script directly would execute training and force CPU, so the
 side-effect-free builder is kept here. This is structural reconstruction,
 not a claim that the manuscript's undocumented final settings were recovered.
 """
+import json
+from pathlib import Path
+import tempfile
+import zipfile
 import tensorflow as tf
 from tensorflow.keras import layers, Model
 from .penn_model import _dense_head, AuxTanhScale, CUSTOM_OBJECTS
@@ -48,4 +52,38 @@ def build_power_model(boundary_limit_kw=50.0, rear_extra_inputs=0, rear_additive
 
 
 def load_model(path):
-    return tf.keras.models.load_model(path, compile=False, custom_objects=CUSTOM_OBJECTS)
+    model_path = Path(path)
+    try:
+        return tf.keras.models.load_model(model_path, compile=False, custom_objects=CUSTOM_OBJECTS)
+    except (OSError, TypeError, ValueError) as exc:
+        if not zipfile.is_zipfile(model_path):
+            raise exc
+
+    with zipfile.ZipFile(model_path) as zf:
+        if "config.json" not in zf.namelist() or "model.weights.h5" not in zf.namelist():
+            raise ValueError(f"{model_path} is missing config.json or model.weights.h5")
+        cfg = json.loads(zf.read("config.json"))
+        model_cfg = cfg.get("config", {})
+        name = model_cfg.get("name")
+        layer_cfgs = {layer.get("name"): layer.get("config", {}) for layer in model_cfg.get("layers", [])}
+        if name == "manuscript_power_mlp":
+            in1 = layer_cfgs.get("power_input_1", {})
+            shape1 = in1.get("batch_input_shape") or in1.get("batch_shape")
+            rear_extra = int(shape1[1]) - len(POWER_COLUMNS[1])
+            boundary_limit = float(layer_cfgs.get("pack_boundary_kw", {}).get("pmax_kW", 50.0))
+            additive_limit = float(layer_cfgs.get("rear_additive_kw", {}).get("pmax_kW", 0.0))
+            model = build_power_model(
+                boundary_limit_kw=boundary_limit,
+                rear_extra_inputs=rear_extra,
+                rear_additive_limit_kw=additive_limit,
+            )
+        elif name == "manuscript_temperature_lstm":
+            hist = layer_cfgs.get("temperature_history", {})
+            hist_shape = hist.get("batch_input_shape") or hist.get("batch_shape")
+            model = build_temperature_model(lookback=int(hist_shape[1]))
+        else:
+            raise ValueError(f"Unsupported Keras archive model: {name}")
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            zf.extract("model.weights.h5", tmp_dir)
+            model.load_weights(Path(tmp_dir) / "model.weights.h5")
+            return model

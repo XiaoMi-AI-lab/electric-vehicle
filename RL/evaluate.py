@@ -6,12 +6,12 @@ The RL agent is evaluated with the decision period it was trained with (read fro
 including the other env_kwargs); the expert and the baselines always use control_dt=1 (the first-round
 behaviour). All returns are sums of the per-second rewards, so they are comparable across control_dt.
 
-Examples (from rl):
-    python evaluate.py --scenario low --run-dir runs/low_seed40 --expert --baselines
-    python evaluate.py --scenario low --run-dir runs/low_seed40 runs/low_seed41 runs/low_seed42 \
-        --checkpoint best --expert --baselines --output runs/eval_low_best          # mean +- std over seeds
-    python evaluate.py --scenario high --run-dir runs/high_seed40 --ambient 40       # other ambient temperature
-    python evaluate.py --scenario low --run-dir runs/low_seed40 --cycle ../BatteryPENN_RL/taotrain/test1 --expert
+Examples (from RL/):
+    python evaluate.py --scenario low --run-dir models/ddpg_low_s40 --expert --baselines
+    python evaluate.py --scenario low --run-dir models/ddpg_low_s40 models/ddpg_low_s41 models/ddpg_low_s42 \
+        --expert --baselines --output outputs/eval_low                               # mean +- std over seeds
+    python evaluate.py --scenario high --run-dir models/ddpg_high_s40 --ambient 40   # other ambient temperature
+    python evaluate.py --scenario low --run-dir models/ddpg_low_s40 --cycle ../Battery/data/test --expert
 Writes <output>/{rl,expert,baseline_*}_timeseries.csv (1 s data) and summary.json (energies in kWh).
 
 Energy saving is reported only when the RL temperature error is not more than 0.5 K above the

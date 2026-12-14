@@ -66,16 +66,16 @@ def main():
     try:
         import tensorflow as tf
     except ImportError as exc:
-        raise SystemExit("Install Batterymodel_fast/requirements.txt in a Python 3.10/3.11 environment first.") from exc
+        raise SystemExit("Install requirements-python.txt in a Python 3.10/3.11 environment first.") from exc
     if not tf.__version__.startswith("2.15."):
         raise SystemExit("This bundle targets TensorFlow/Keras 2.15; use the supplied requirements in a separate environment.")
     import numpy as np
     from tqdm import tqdm
     from src.battery_constants import get_battery_constants
     from src.data_io import list_csv_files, read_sequence_tensor, write_file_list
-    from src.metrics import LOSS_KEYS, WeightedLosses, losses_from_result
+    from src.metrics import LOSS_KEYS, WeightedLosses
     from src.penn_model import build_battery_penn_model
-    from src.run_utils import effective_steps, save_json
+    from src.run_utils import save_json
     from src.simulation import BatchRunner, pack_sequences, sequence_batches
 
     devices = tf.config.list_physical_devices("GPU")
@@ -178,7 +178,7 @@ def main():
               "test_evaluated": False, "optimizer_updates": int(optimizer.iterations.numpy()),
               "best_model": bundle_path(model_dir / "best.keras")})
     print(f"Best model: {model_dir / 'best.keras'}")
-    print("Training finished. Use scripts/test_penn.py for the held-out test set.")
+    print(f"Training finished. Evaluate with: python Battery/examples/predict.py --split test --model {model_dir / 'best.keras'}")
 
 
 if __name__ == "__main__":

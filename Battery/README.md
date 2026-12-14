@@ -50,7 +50,15 @@ Nine signals per second, in this order (see `src/config.py`):
 
 ## Run
 
+From `Battery/` (or prefix paths with `Battery/` from the repository root):
+
 ```bash
 python examples/predict.py --split test
 python train.py --help
+```
+
+Expected `--split test` summary on the bundled sample (`seg004_VEH0004_test.csv`, 999 predicted steps):
+
+```text
+pooled voltage RMSE: 2.17 V   pack-temperature RMSE: 0.17 degC
 ```

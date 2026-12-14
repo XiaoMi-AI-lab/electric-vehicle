@@ -1,18 +1,18 @@
 """NumPy versions of the trained PENN sub-modules embedded in the RL environment.
 
 PowerPENN
-    Motor-efficiency correction of the powertrain PENN (Power/Powermodel_fast, released run
-    ``trained/rearhist_A_hist_s40``). For each motor the efficiency is
+    Motor-efficiency correction of the powertrain PENN (``Powertrain/``, released run
+    ``Powertrain/models/rearhist_A_hist_s40``). For each motor the efficiency is
         eta = eta_min + (eta_max - eta_min) * sigmoid(logit(prior) + NN(inputs)),
     where the prior is the bench efficiency map with the same lookup rules as the powertrain
     code. The rear head also sees the previous step (t-1) of rear speed/torque.
 PENNBatteryPack
-    Battery PENN (BatteryPENN_RL, ``all_physics_informed_battery_model_sequential12.keras``):
+    Battery PENN (``Battery/models/battery_penn/model.keras``):
     the network predicts Rom, Rp, Cp, an OCV bias, h, hca and Rc; the equivalent circuit and
-    lumped thermal model are the same equations as ``BatteryPENN_RL/tf_battery.py``.
+    lumped thermal model follow ``Battery/src/battery_physics.py``.
 
-Weights come from models/*.npz (tools/export_penn_weights.py). Both classes reproduce their
-TensorFlow originals; see tools/verify_power_penn.py and tools/verify_battery_penn.py.
+Weights come from ``models/penn/*.npz`` (exported and verified via
+``examples/export_penn_weights.py``).
 """
 from bisect import bisect_right
 from pathlib import Path
@@ -60,7 +60,7 @@ def _mlp(x, chain):
 
 # ---------------------------------------------------------------- efficiency-map prior
 def read_eta_map(path):
-    """Torque rows x speed columns, same parsing as Powermodel_fast/src/eta_map.py."""
+    """Torque rows x speed columns, same parsing as Powertrain/src/eta_map.py."""
     df = pd.read_csv(path, index_col=0)
 
     def numbers(values):
@@ -201,7 +201,7 @@ class PowerPENN:
         return self.eta_min + (self.eta_max - self.eta_min) * _sigmoid(logit + correction)
 
     def rear_history(self, rpm, torque):
-        """Seven causal features from t and t-1 (Powermodel_fast rear_history_features)."""
+        """Seven causal features from t and t-1 (Powertrain/src/manuscript_physics.py)."""
         prev_rpm, prev_tq = self.prev_rear if self.prev_rear is not None else (rpm, torque)
         lo, span = self.lo1, self.span1
         kw = 2 * np.pi / 60000 / self.mech_scale_kw

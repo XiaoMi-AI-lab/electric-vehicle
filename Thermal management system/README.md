@@ -2,7 +2,7 @@
 
 [<kbd>简体中文</kbd>](./README_zh-CN.md)
 
-This README covers only the MATLAB/Simulink thermal-management delivery: the cooling and heating models, their run scripts, validation record, and the final COP interface workbooks. The thermal-management package does not contain or run battery or electric-drive models.
+This README covers the MATLAB/Simulink thermal-management delivery and the bundled real-world road-test sample: the cooling and heating models, their run scripts, validation record, final COP interface workbooks, and 1,000 one-second hot-weather road-test telemetry records (`data/thermal_roadtest_1000.csv`). The Simulink package itself does not contain or run battery or electric-drive models.
 
 Validated environment: MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. All paths below are relative to the branch root, and all MATLAB operations start in `Thermal management system/vehicle_thermal_management/`.
 
@@ -26,6 +26,8 @@ Validated environment: MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. A
 | `Thermal management system/vehicle_thermal_management/COP_agent_heating.xlsx` | Final heating delivery | Validated heating COP interface table; it is not an SLX input |
 | `Thermal management system/vehicle_thermal_management/docs/TEST_REPORT.md` | After validation | Model-startup, batch-run, and final-workbook validation record |
 | `Thermal management system/vehicle_thermal_management/docs/NOTICE.md` | Use or redistribution | Source and license notice for the MathWorks-derived models |
+| `Thermal management system/data/thermal_roadtest_1000.csv` | Real-vehicle reference analysis | 1,000 contiguous 1 Hz hot-weather road-test records across 146 refrigerant, coolant, HVAC, and battery thermal signals |
+| `Thermal management system/data/README.md` | Before analyzing road-test data | Signal groups, units, and CAN sentinel-value notes for `thermal_roadtest_1000.csv` |
 
 `Thermal management system/vehicle_thermal_management/.gitattributes` protects the binary model/data files, and `Thermal management system/vehicle_thermal_management/.gitignore` excludes generated caches, a user's copied input CSV, and generated results. Neither file is run in MATLAB.
 
@@ -113,3 +115,23 @@ Candidate-map layout: cell A1 is empty, the first row is signed heat flow (cooli
 The released COP interface workbooks are stored in the thermal-management package at [COP_agent_cooling.xlsx](./vehicle_thermal_management/COP_agent_cooling.xlsx) and [COP_agent_heating.xlsx](./vehicle_thermal_management/COP_agent_heating.xlsx). Candidate generation writes separate files under the results directory.
 
 Before replacing a final workbook, check the condition count, finite COP values, temperature and heat-flow coverage, and model validation. See the [validation record](./vehicle_thermal_management/docs/TEST_REPORT.md) and [license notice](./vehicle_thermal_management/docs/NOTICE.md).
+
+## 5. Road-test sample data (`data/thermal_roadtest_1000.csv`)
+
+`Thermal management system/data/thermal_roadtest_1000.csv` provides an anonymised 1,000-row, 146-column 1 Hz road-test segment recorded under hot ambient conditions (`41.4–45.8 °C`, highway cruising at `56.3–122.6 km/h`), covering refrigerant pressures and temperatures, compressor speed and electric power, electronic expansion valves, coolant flows and temperatures, cabin HVAC states, and battery pack electrothermal signals.
+
+Inspect the table in MATLAB from the repository root:
+
+```matlab
+roadTest = readtable(fullfile('Thermal management system', 'data', 'thermal_roadtest_1000.csv'));
+summary(roadTest(:, {'TmRteOut_AmbTEstimd', 'COMM_VehicleSpd', 'TmRteOut_CmprPwrCnsAct', 'TmRteOut_FrntIncarTRaw'}))
+```
+
+Or in Python:
+
+```python
+import pandas as pd
+df = pd.read_csv("Thermal management system/data/thermal_roadtest_1000.csv")
+```
+
+Note that `thermal_roadtest_1000.csv` is measured vehicle telemetry rather than an input table for `run_vehicle_table.m`, and unpopulated CAN channels retain diagnostic sentinel values (`-1000`, `1000`, `-80`). Full column-group notes are in [`data/README.md`](./data/README.md).

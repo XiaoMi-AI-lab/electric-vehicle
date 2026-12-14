@@ -21,7 +21,8 @@ This data license applies to artifacts such as:
   `Powertrain/models/`, and `RL/models/`, including `*.keras`, `*.npz`, `*.zip`,
   and `*.pkl` files;
 - validation workbooks and compact reference data below
-  `Thermal management system/vehicle_thermal_management/`;
+  `Thermal management system/vehicle_thermal_management/`, and the 1,000-record
+  road-test thermal dataset below `Thermal management system/data/`;
 - `*.csv`, `*.xlsx`, and `*.mat` files unless another notice says otherwise;
 - benchmark tables and validation reports.
 

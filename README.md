@@ -9,7 +9,7 @@ independently runnable modules:
 
 | Module | Directory | Contents |
 | --- | --- | --- |
-| Thermal management | `Thermal management system/` | MATLAB/Simulink cooling and heating models, multi-condition COP calculation, and validated COP interface workbooks |
+| Thermal management | `Thermal management system/` | MATLAB/Simulink cooling and heating models, validated COP workbooks, and a 1,000-record 1 Hz road-test thermal dataset |
 | Battery | `Battery/` | Electrothermal battery PENN, released Keras weights, and a 5,000-record sample |
 | Powertrain | `Powertrain/` | Dual-motor power and coolant-temperature PENN, released weights, efficiency maps, and a 5,000-record sample |
 | RL | `RL/` | Coupled 1 Hz vehicle simulation environment and six released PENN-DDPG policies for cold and hot scenarios |
@@ -25,9 +25,13 @@ must not be deployed on a vehicle or used for safety-critical decisions.
 |-- README_zh-CN.md
 |-- LICENSE
 |-- DATA_LICENSE.md
+|-- CITATION.cff
 |-- requirements-python.txt
 |-- Thermal management system/
 |   |-- README.md
+|   |-- data/
+|   |   |-- README.md
+|   |   `-- thermal_roadtest_1000.csv
 |   `-- vehicle_thermal_management/
 |       |-- models/
 |       |-- scripts/
@@ -71,8 +75,11 @@ verification script, a condition-table template, and the final
 
 `run_vehicle_table.m` evaluates one cooling or heating condition per CSV row and
 computes `COP = |Q| / |Power_comp|` over the final averaging window; it can
-export candidate COP maps as workbooks. See the
-[module README](Thermal%20management%20system/README.md).
+export candidate COP maps as workbooks. The folder also includes
+`data/thermal_roadtest_1000.csv`, a 1,000-second (`146`-column) 1 Hz hot-weather
+highway road-test dataset covering refrigerant, coolant, cabin HVAC, and battery
+thermal signals. See the [module README](Thermal%20management%20system/README.md)
+and [road-test data card](Thermal%20management%20system/data/README.md).
 
 ### Battery (`Battery/`)
 
@@ -129,9 +136,10 @@ On Windows PowerShell, activate with:
 .venv\Scripts\Activate.ps1
 ```
 
-`Battery/` and `Powertrain/` use TensorFlow 2.15 for the released `.keras`
-checkpoints. `RL/` uses PyTorch and Stable-Baselines3 and evaluates exported
-NumPy weights, so it does not start TensorFlow.
+`Battery/` and `Powertrain/` use TensorFlow 2.15 for training and `.keras`
+checkpoints (with automatic Keras 3 archive fallback for inference). `RL/` uses
+PyTorch and Stable-Baselines3 (`>=2.6`) and evaluates exported NumPy weights, so
+all three Python modules run inside the same virtual environment.
 
 ## Quick start
 
@@ -150,7 +158,15 @@ outHeating = run_heating(10);
 ```bash
 python Battery/examples/predict.py --split test
 python Powertrain/examples/predict.py --split test
+python RL/examples/export_penn_weights.py --verify
 ```
+
+Expected test-split summaries on the bundled 1,000-row test splits:
+
+- `Battery`: `pooled voltage RMSE: 2.17 V   pack-temperature RMSE: 0.17 degC`
+- `Powertrain`: `pooled drive-power RMSE: 2.70 kW`
+- `export_penn_weights.py --verify`: `max abs diff = 0.00e+00` for both
+  `battery_penn.npz` and `power_penn.npz`
 
 ### Evaluate the PENN-DDPG controller
 
@@ -161,10 +177,13 @@ python RL/examples/evaluate_ddpg.py --scenario high
 
 `low` is the cold scenario (`-10 °C`) and `high` the hot scenario (`45 °C`).
 Each run evaluates the three released seeds against the expert controller and
-the expert controller with optimal torque split.
+the expert controller with optimal torque split (`6.79 ± 0.10 kWh` vs.
+`8.26 kWh` in cold; `6.71 ± 0.02 kWh` vs. `7.64 kWh` in hot).
 
 ## Data and artifacts
 
+- `Thermal management system/data/`: 1,000 one-second hot-weather road-test
+  records across 146 thermal, refrigerant, coolant, HVAC, and battery signals.
 - `Battery/data/`: 5,000 one-second battery records in four segments.
 - `Powertrain/data/`: 5,000 one-second powertrain records in 22 segments.
 - `Powertrain/assets/motor_maps/`: front/rear drive/brake efficiency maps.
@@ -172,9 +191,9 @@ the expert controller with optimal torque split.
 - `RL/models/`: six PENN-DDPG checkpoints, NumPy PENN weights, and
   `vecnormalize.pkl` statistics.
 
-The sample data are anonymised: vehicle identifiers are replaced by pseudonyms,
-timestamps are renumbered, and calendar dates are shifted by a per-vehicle
-offset. The full fleet dataset is proprietary and is not released.
+All bundled sample datasets are anonymised: vehicle identifiers are replaced by
+pseudonyms, timestamps are renumbered `1..N`, and calendar dates are shifted by
+a per-vehicle offset. The full fleet dataset is proprietary and is not released.
 
 Generated outputs, run directories, caches, and local prediction files are
 excluded by `.gitignore`.
@@ -183,6 +202,10 @@ excluded by `.gitignore`.
 
 - The public sample supports reproducibility and smoke tests, not
   production-quality accuracy claims.
+- In `Powertrain/`, the standalone one-step LSTM coolant-temperature checkpoint
+  has higher validation RMSE than a previous-measurement persistence baseline
+  (see `Powertrain/models/rearhist_A_hist_s40/model_card.json`); `RL/` uses its
+  own physical two-node coolant model instead.
 - The reduced-order RL plant is an experimental control environment, not a
   validated digital twin.
 - The MATLAB/Simulink models are reference research assets and require valid
@@ -204,6 +227,7 @@ The license files and module-level notices control over this summary.
 
 ## Citation
 
+Machine-readable citation metadata is provided in [CITATION.cff](CITATION.cff).
 If this repository is used in academic or technical work, please cite it as:
 
 ```text

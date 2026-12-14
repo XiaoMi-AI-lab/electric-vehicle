@@ -63,9 +63,30 @@ of the interface.
 | `examples/predict.py` | Runs the released model on the sample |
 | `train.py` | Training entry point |
 
+## Validation note (coolant-temperature branch)
+
+As recorded in `models/rearhist_A_hist_s40/model_card.json`, the released power
+checkpoint (`power_best_rmse.keras`) reduces validation drive-power RMSE over
+the uncorrected efficiency-map baseline (`4.48 kW` vs. `5.49 kW` across the full
+validation corpus), whereas the standalone one-step LSTM coolant-temperature
+branch (`temperature_best.keras`) has higher validation RMSE than a
+previous-measurement persistence baseline (`0.59 / 0.62 degC` vs.
+`0.36 / 0.44 degC`). Verify temperature predictions on your target conditions
+before relying on closed-loop temperature rollouts; the coupled `RL/`
+environment uses its own physical two-node coolant model (`RL/thermalvehicle.py`)
+together with the exported motor-efficiency PENN (`RL/models/penn/power_penn.npz`).
+
 ## Run
+
+From `Powertrain/` (or prefix paths with `Powertrain/` from the repository root):
 
 ```bash
 python examples/predict.py --split test
 python train.py --epochs 2 --batch-size 64 --cpu --output-dir outputs/demo
+```
+
+Expected `--split test` summary on the bundled 5-segment sample (1,000 rows):
+
+```text
+pooled drive-power RMSE: 2.70 kW  (65.5 % of the mean |power|)
 ```

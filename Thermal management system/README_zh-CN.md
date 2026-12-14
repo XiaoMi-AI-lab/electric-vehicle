@@ -2,7 +2,7 @@
 
 [<kbd>English</kbd>](./README.md)
 
-本 README 只说明 MATLAB/Simulink 热管理交付内容：制冷、制热模型，运行脚本，验证记录，以及最终 COP 接口表。热管理交付包不包含也不运行电池或电驱模型。
+本 README 说明 MATLAB/Simulink 热管理交付内容及随附的实车路试样例数据：制冷、制热模型，运行脚本，验证记录，最终 COP 接口表，以及 1,000 条 1 Hz 高温实车路试热管理记录（`data/thermal_roadtest_1000.csv`）。Simulink 模型包本身不包含也不运行电池或电驱模型。
 
 已验证环境：MATLAB R2024b、Simulink、Simscape 和 Simscape Fluids。下文路径均相对于分支根目录，所有 MATLAB 操作都从 `Thermal management system/vehicle_thermal_management/` 开始。
 
@@ -26,6 +26,8 @@
 | `Thermal management system/vehicle_thermal_management/COP_agent_heating.xlsx` | 最终制热交付 | 已验证的制热 COP 接口表；它不是 SLX 输入 |
 | `Thermal management system/vehicle_thermal_management/docs/TEST_REPORT.md` | 验证完成后 | 模型启动、批处理和最终 COP 表验证记录 |
 | `Thermal management system/vehicle_thermal_management/docs/NOTICE.md` | 使用或分发时 | MathWorks 衍生模型的来源和许可说明 |
+| `Thermal management system/data/thermal_roadtest_1000.csv` | 实车热管理参考分析 | 连续 1,000 条 1 Hz 脱敏高温路试记录，涵盖冷媒、冷却液、空调 HVAC 与电池热管理等 146 个信号 |
+| `Thermal management system/data/README.md` | 分析路试数据前 | `thermal_roadtest_1000.csv` 的信号分组、单位及 CAN 诊断占位值说明 |
 
 `Thermal management system/vehicle_thermal_management/.gitattributes` 用于保护二进制模型和数据文件，`Thermal management system/vehicle_thermal_management/.gitignore` 用于排除生成的缓存、用户复制的输入 CSV 和计算结果。二者都不需要在 MATLAB 中运行。
 
@@ -113,3 +115,23 @@
 已发布的 COP 接口表位于热管理包的 [COP_agent_cooling.xlsx](./vehicle_thermal_management/COP_agent_cooling.xlsx) 和 [COP_agent_heating.xlsx](./vehicle_thermal_management/COP_agent_heating.xlsx)。候选表另存到结果目录。
 
 替换最终表前，需检查工况数量、COP 有限性、温度和换热量覆盖范围，以及模型验证结果。参见[验证记录](./vehicle_thermal_management/docs/TEST_REPORT.md)和[许可说明](./vehicle_thermal_management/docs/NOTICE.md)。
+
+## 5. 实车路试样例数据（`data/thermal_roadtest_1000.csv`）
+
+`Thermal management system/data/thermal_roadtest_1000.csv` 提供一段已脱敏的连续 1,000 行、146 列 1 Hz 高温高速路试记录（环境温度 `41.4–45.8 °C`，车速 `56.3–122.6 km/h`），包含冷媒高低压与温度、压缩机转速与电功率、电子膨胀阀开度、冷却液流量与进出水温度、乘员舱空调状态以及高压电池电热信号。
+
+在 MATLAB 中从仓库根目录读取示例：
+
+```matlab
+roadTest = readtable(fullfile('Thermal management system', 'data', 'thermal_roadtest_1000.csv'));
+summary(roadTest(:, {'TmRteOut_AmbTEstimd', 'COMM_VehicleSpd', 'TmRteOut_CmprPwrCnsAct', 'TmRteOut_FrntIncarTRaw'}))
+```
+
+在 Python 中读取示例：
+
+```python
+import pandas as pd
+df = pd.read_csv("Thermal management system/data/thermal_roadtest_1000.csv")
+```
+
+注意：`thermal_roadtest_1000.csv` 是实车采集时间序列，不是 `run_vehicle_table.m` 的多工况输入表；未配置的 CAN 通道保留原始诊断占位值（`-1000`、`1000`、`-80`）。信号分组与单位说明见 [`data/README.md`](./data/README.md)。

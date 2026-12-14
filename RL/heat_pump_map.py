@@ -1,4 +1,4 @@
-"""Heat-pump compressor map from the 4D simulation tables (built by tools/build_cop_map.py).
+"""Heat-pump compressor map from the 4D simulation tables stored in inputs/cop/compressor_map.npz.
 
 For a mode ('cool' or 'heat'), ambient temperature and refrigerant temperature (evaporating
 temperature for cooling, condensing temperature for heating) the map gives

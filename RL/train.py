@@ -17,6 +17,7 @@ best_model/ (best on the 6 fixed validation conditions), checkpoints/, eval_logs
 metrics/raw_episode_return.csv, tb/, run_config.json (incl. env_kwargs, used by evaluate.py).
 """
 import argparse
+import inspect
 import json
 import os
 import platform
@@ -387,7 +388,11 @@ def main():
     common = dict(learning_rate=t["learning_rate"], gamma=t["gamma"], tensorboard_log=str(run / "tb"), seed=args.seed,
                   device=args.device, verbose=1)
     offp = dict(buffer_size=t["buffer_size"], learning_starts=t["learning_starts"], batch_size=t["batch_size"], tau=t["tau"],
-                train_freq=(1, "step"), gradient_steps=gradient_steps, n_steps=args.n_steps)
+                train_freq=(1, "step"), gradient_steps=gradient_steps)
+    if "n_steps" in inspect.signature(DDPG.__init__).parameters:
+        offp["n_steps"] = args.n_steps
+    elif args.n_steps != 1:
+        raise RuntimeError("--n-steps != 1 requires stable-baselines3 >= 2.6.0")
     if args.algo == "td3":
         model = (BCWarmTD3 if args.bc_init else TD3)("MlpPolicy", train_env, **common, **offp, policy_delay=t["policy_delay"],
                     target_policy_noise=t["target_policy_noise"], target_noise_clip=t["target_noise_clip"],

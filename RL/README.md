@@ -76,6 +76,7 @@ deviation `g_ref`. All observations are normalised online with `VecNormalize`.
 | `models/penn/` | `power_penn.npz`, `battery_penn.npz` (NumPy weights of the embedded PENNs) |
 | `models/ddpg_{low,high}_s{40,41,42}/` | Released PENN-DDPG checkpoints (`ddpg_final.zip`, `vecnormalize.pkl`, `run_config.json`) |
 | `examples/evaluate_ddpg.py` | One-command evaluation reproducing the manuscript test-condition results |
+| `examples/export_penn_weights.py` | Exports `Battery/` and `Powertrain/` Keras checkpoints to `models/penn/*.npz` and verifies parity |
 
 ## Quick start
 
@@ -93,6 +94,13 @@ Expected test-condition energies (mean +/- s.d. across seeds 40, 41, 42):
 |---|---|---|---|
 | Cold (`-10 degC`) | `6.79 +/- 0.10 kWh` (`10.52 K`) | `7.52 kWh` (`11.12 K`) | `8.26 kWh` (`11.08 K`) |
 | Hot (`45 degC`) | `6.71 +/- 0.02 kWh` (`4.66 K`) | `6.64 kWh` (`4.82 K`) | `7.64 kWh` (`4.82 K`) |
+
+Verify or re-export the embedded NumPy PENN weights from the `Battery/` and
+`Powertrain/` Keras checkpoints:
+
+```bash
+python examples/export_penn_weights.py --verify
+```
 
 Run the torque-allocation attribution ablations (Fig. 7):
 

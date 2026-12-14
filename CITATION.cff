@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or the bundled sample data, please cite it using the metadata below."
+title: "Vehicle Power Control: Vehicle Thermal Management, Battery and Powertrain PENN Models, and RL Energy Management"
+type: software
+authors:
+  - name: "Xiaomi Corporation"
+repository-code: "https://github.com/XiaoMi-AI-lab/electric-vehicle"
+license: MIT
+date-released: "2026-12-14"
+keywords:
+  - electric vehicle
+  - thermal management
+  - physics-enhanced neural network
+  - reinforcement learning
+  - battery modeling
+  - powertrain modeling

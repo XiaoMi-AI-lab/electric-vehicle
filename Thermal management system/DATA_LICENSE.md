@@ -13,6 +13,7 @@ https://creativecommons.org/licenses/by-nc/4.0/
 This data license applies to artifacts such as:
 
 - `*.csv`, `*.xlsx`, and `*.mat` files
+- Road-test sample telemetry below `Thermal management system/data/`
 - `*.keras` model files
 - Validation workbooks and benchmark tables
 - Motor efficiency maps, COP tables, and driving-cycle files
