@@ -31,10 +31,21 @@
 
 ## 2. 第一次运行和模型验证
 
-1. 打开 MATLAB，将**当前文件夹**设置为热管理目录；也可以从分支根目录运行：
+1. 在 MATLAB 中从仓库根目录运行以下命令。命令会复制初始化检查需要的两份已发布 COP 接口表，并切换到模型目录。
 
    ```matlab
-   cd matlab/vehicle_thermal_management
+   modelDir = fullfile(pwd, 'matlab', 'vehicle_thermal_management');
+   copDir = fullfile(pwd, 'python', 'data', 'public_dataset_10k');
+   copFiles = {'COP_agent_cooling.xlsx', 'COP_agent_heating.xlsx'};
+
+   for k = 1:numel(copFiles)
+       destination = fullfile(modelDir, copFiles{k});
+       if ~isfile(destination)
+           copyfile(fullfile(copDir, copFiles{k}), destination);
+       end
+   end
+
+   cd(modelDir)
    ```
 
 2. 初始化运行环境：
@@ -71,7 +82,7 @@
 
    两个模型都会加载 `models/thermal_params.m`；Signal Editor 模块读取 `models/vehicle_speed.mat`；模型中的工况链接调用 `models/thermal_scenario.m`。
 
-已完成的验证证据见 [`matlab/vehicle_thermal_management/docs/TEST_REPORT.md`](./matlab/vehicle_thermal_management/docs/TEST_REPORT.md)。
+已完成的验证证据见 [`matlab/vehicle_thermal_management/docs/TEST_REPORT.md`](./vehicle_thermal_management/docs/TEST_REPORT.md)。
 
 ## 3. 制冷、制热多工况计算
 
@@ -110,13 +121,6 @@
 
 候选表结构：A1 为空，第一行为带符号换热量（制冷为负、制热为正），第一列为环境温度，表格主体为 COP。
 
-最终接口表同时存放在下面两个位置：
+已发布的 COP 接口表位于仓库的 [COP_agent_cooling.xlsx](../python/data/public_dataset_10k/COP_agent_cooling.xlsx) 和 [COP_agent_heating.xlsx](../python/data/public_dataset_10k/COP_agent_heating.xlsx)。首次运行步骤将两份表复制到模型目录，供初始化检查使用。候选表另存到结果目录。
 
-| 工况 | 热管理权威文件 | 主项目交付副本 |
-| --- | --- | --- |
-| 制冷 | `matlab/vehicle_thermal_management/COP_agent_cooling.xlsx` | `python/data/public_dataset_10k/COP_agent_cooling.xlsx` |
-| 制热 | `matlab/vehicle_thermal_management/COP_agent_heating.xlsx` | `python/data/public_dataset_10k/COP_agent_heating.xlsx` |
-
-`python/data/public_dataset_10k/` 只是主项目指定的 Excel 交付位置，本热管理流程不运行任何 Python 代码。
-
-候选文件不会覆盖最终 `COP_agent_*.xlsx`。替换最终表前，需要确认工况数量、COP 均为有限值、温度/换热量覆盖完整，并完成模型验证。然后将通过验证的表以对应 `COP_agent_*.xlsx` 文件名放入热管理目录，并把同一文件复制到主项目交付位置。参见[验证记录](./matlab/vehicle_thermal_management/docs/TEST_REPORT.md)和[许可说明](./matlab/vehicle_thermal_management/docs/NOTICE.md)。
+替换最终表前，需检查工况数量、COP 有限性、温度和换热量覆盖范围，以及模型验证结果。参见[验证记录](./vehicle_thermal_management/docs/TEST_REPORT.md)和[许可说明](./vehicle_thermal_management/docs/NOTICE.md)。

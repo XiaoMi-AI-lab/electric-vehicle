@@ -39,17 +39,12 @@ These values are used only to verify the execution workflow, sign conventions, a
 
 Both workbooks contain no hidden rows or columns, merged cells, formulas, blank COP cells, or error values. Their axes are strictly increasing.
 
-The final workbooks in the thermal-management model directory are:
+The validation run used local copies of the released workbooks. The copies matched the repository delivery files in size and SHA-256 hash.
 
-- `matlab/vehicle_thermal_management/COP_agent_cooling.xlsx`
-- `matlab/vehicle_thermal_management/COP_agent_heating.xlsx`
+- [Cooling workbook](../../../python/data/public_dataset_10k/COP_agent_cooling.xlsx)
+- [Heating workbook](../../../python/data/public_dataset_10k/COP_agent_heating.xlsx)
 
-The main-project delivery copies are:
-
-- `python/data/public_dataset_10k/COP_agent_cooling.xlsx`
-- `python/data/public_dataset_10k/COP_agent_heating.xlsx`
-
-The main-project directory is only the Excel-file delivery location and is not a runtime dependency of the thermal-management models. Each corresponding file in the two locations has an identical byte size and SHA-256 hash.
+The [module setup instructions](../../README.md#2-first-run-and-model-validation) show how to prepare these local copies on a fresh checkout.
 
 ## 4. Conclusion
 
