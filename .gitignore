@@ -20,26 +20,29 @@ env/
 *.egg-info/
 
 # Python training outputs and local experiments
-python/**/outputs/
-python/**/runs/
-python/**/runs_td3/
-python/**/logs/
-python/**/tensorboard/
-python/**/results*/
-python/**/plot_results/
-python/**/NN_Result*/
-python/**/Model_loss/
-python/**/figs/
-python/**/taotrain/
-python/**/Test_data/
-python/**/Test_data_best_perfomence/
-python/**/Train_data/*_win_*/
+**/outputs/
+**/runs/
+**/runs_td3/
+**/logs/
+**/tensorboard/
+**/plot_results/
+**/NN_Result*/
+**/Model_loss/
+**/figs/
+**/taotrain/
+**/Test_data/
+**/Test_data_best_perfomence/
+**/Train_data/*_win_*/
+predictions_*.csv
 
 # Locally generated model checkpoints
 *.pkl
 *.pth
 *.pt
 *.ckpt
+
+# Released RL normalization statistics
+!rl/models/**/*.pkl
 
 # MATLAB and Simulink generated files
 slprj/

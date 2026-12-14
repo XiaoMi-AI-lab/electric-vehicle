@@ -9,8 +9,8 @@ Vehicle Power Control 是一个面向电动汽车热管理、动力总成与电�
 
 - `Thermal management system/vehicle_thermal_management/`：整车制冷、制热场景的 MATLAB/Simulink
   热管理参考模型。
-- `python/`：可复现的 Python 研究代码，包括公开样例数据、动力总成 PENN、电池 PENN、
-  热泵 COP 查询和 TD3 控制环境。
+- `battery/`、`power/`、`rl/`：Python 研究代码，分别包含电池 PENN、动力总成 PENN，
+  以及耦合的 PENN-DDPG 能量管理环境。
 
 本项目仅用于研究，不是量产车辆控制软件，不得用于车辆实装或安全关键决策。
 
@@ -29,27 +29,35 @@ Vehicle Power Control 是一个面向电动汽车热管理、动力总成与电�
 |       |-- *.slx
 |       |-- *.m
 |       `-- results/
-`-- python/
+|-- battery/
+|   |-- README.md
+|   |-- data/
+|   |-- examples/
+|   |-- models/
+|   |-- src/
+|   `-- train.py
+|-- power/
+|   |-- README.md
+|   |-- assets/
+|   |-- data/
+|   |-- examples/
+|   |-- models/
+|   |-- src/
+|   `-- train.py
+`-- rl/
     |-- README.md
-    |-- requirements.txt
-    |-- data/
-    |-- powertrain_penn/
-    |-- battery_penn/
-    |-- heat_pump/
-    |-- reinforcement_learning/
-    |-- scripts/
-    `-- tests/
+    |-- examples/
+    |-- inputs/
+    |-- models/
+    `-- train.py
 ```
 
 模块文档：
 
 - [MATLAB 整车热管理模型](Thermal%20management%20system/README.md)
-- [Python 研究代码](python/README.md)
-- [动力总成 PENN](python/powertrain_penn/README.md)
-- [电池 PENN](python/battery_penn/README.md)
-- [热泵 COP 模型](python/heat_pump/README.md)
-- [强化学习控制器](python/reinforcement_learning/README.md)
-- [数据说明](python/data/README.md)
+- [电池 PENN](battery/README.md)
+- [动力总成 PENN](power/README.md)
+- [强化学习控制器](rl/README.md)
 
 ## 环境要求
 
@@ -64,12 +72,14 @@ Vehicle Power Control 是一个面向电动汽车热管理、动力总成与电�
 
 ### Python
 
-PENN 复现实验推荐 Python 3.9 与 TensorFlow 2.10；RL 环境可使用 Python 3.9 或 3.10。
+Python 依赖统一由 `requirements-python.txt` 定义。`battery/` 与 `power/` 中的
+`.keras` checkpoint 使用 TensorFlow 2.15，RL 环境使用 PyTorch 与
+Stable-Baselines3。
 
 在仓库根目录安装 Python 依赖：
 
 ```bash
-python3.9 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements-python.txt
@@ -81,8 +91,7 @@ Windows PowerShell 激活命令：
 .venv\Scripts\Activate.ps1
 ```
 
-根目录的 `requirements-python.txt` 与 `python/requirements.txt` 保持一致，便于从仓库
-根目录直接安装。
+`requirements-python.txt` 列出了三个模块的全部 Python 依赖。
 
 ## 快速开始
 
@@ -103,55 +112,26 @@ outCooling = run_cooling(10);
 outHeating = run_heating(10);
 ```
 
-### 验证 Python 发布内容
+### 运行已发布的 PENN 模型
 
 ```bash
-cd python
-python scripts/validate_repository.py
+python power/examples/predict.py --split test
+python battery/examples/predict.py --split test
 ```
 
-成功时最后一行是：
-
-```text
-Repository validation passed.
-```
-
-### 查询热泵性能
-
-在 `python/` 目录下运行：
+### 评估 PENN-DDPG 控制器
 
 ```bash
-python heat_pump/run_cop.py --ambient -10 --thermal-power 800
-python heat_pump/run_cop.py --ambient 35 --thermal-power -5000
+python rl/examples/evaluate_ddpg.py --scenario low
+python rl/examples/evaluate_ddpg.py --scenario high
 ```
 
-热功率为正表示制热，为负表示制冷。
-
-### 动力总成 PENN 冒烟训练
-
-```bash
-cd python/powertrain_penn
-python scripts/train_penn.py --epochs 1 --max-train-files 1 --max-val-files 1 --save-prefix smoke_powertrain
-```
-
-### 电池 PENN 冒烟训练
-
-```bash
-cd python/battery_penn
-python scripts/train_penn.py --stage short --epochs 1 --max-train-files 1 --max-steps-per-file 20 --save-prefix smoke_battery
-```
-
-### 验证 RL 环境
-
-```bash
-cd python
-python reinforcement_learning/train_td3.py --check-only --ambient -10
-```
+`low` 与 `high` 分别对应低温与高温环境场景。
 
 ## 数据与产物
 
-Python 部分在 `python/data/public_dataset_10k/` 中包含少量脱敏公开数据，在
-`python/data/model_inputs/` 中包含原始电机效率图和 CLTC/WLTC 工况。
+Python 部分在 `battery/data/` 和 `power/data/` 中包含少量脱敏公开数据，在
+`power/assets/` 中包含电机效率图，在 `rl/inputs/` 中包含热泵和 CLTC/WLTC 工况输入。
 
 MATLAB 部分包含 Simulink 模型、MATLAB 设置与仿真脚本、车速场景数据，以及轻量验证
 工作簿。
@@ -173,7 +153,7 @@ MATLAB 部分包含 Simulink 模型、MATLAB 设置与仿真脚本、车速场�
   见 [DATA_LICENSE.md](DATA_LICENSE.md)。
 - 第三方来源与说明见
   [Thermal management system/vehicle_thermal_management/NOTICE.md](Thermal%20management%20system/vehicle_thermal_management/NOTICE.md)
-  和 [python/NOTICE.md](python/NOTICE.md)。
+  以及 `battery/README.md`、`power/README.md`、`rl/README.md`。
 
 许可证文件和模块级 notice 优先于本页摘要。
 

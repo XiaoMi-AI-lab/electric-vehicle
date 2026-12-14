@@ -1,0 +1,13 @@
+{
+ "name": "battery_penn",
+ "format": "battery-penn-v1",
+ "description": "Four-head parameter network (2 electrical, 2 thermal); voltage and temperature follow from the equivalent-circuit and lumped-thermal recurrences.",
+ "inputs": ["SOC, pack temperature, current", "SOC, pack temperature", "vehicle speed", "pump flow"],
+ "outputs": ["Rom, Rp, Cp", "OCV offset", "h, hca", "Rc"],
+ "cells_in_series": 204,
+ "pack_capacity_ah": 138.0,
+ "current_sign": "positive = charging",
+ "time_step_s": 1.0,
+ "weights": "model.keras",
+ "notes": "Saved by Keras 3 as a zip archive; src.penn_model.load_battery_penn_model rebuilds the graph and loads the weights if the installed Keras cannot deserialize the stored config."
+}

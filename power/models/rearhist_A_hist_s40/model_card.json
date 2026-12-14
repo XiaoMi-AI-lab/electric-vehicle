@@ -1,0 +1,79 @@
+{
+ "name": "rearhist_A_hist_s40",
+ "format": "power-manuscript-v1",
+ "description": "Rear-axle history input (t and t-1 only), no additive term. seed 40, 44 epochs, drive-RMSE checkpoint.",
+ "lookback": 32,
+ "batch_size": 256,
+ "physics": {
+  "capacity_ah": 138.0,
+  "current_sign": 1,
+  "soc_target": "current-integral",
+  "eta_min": 0.05,
+  "eta_max": 0.995,
+  "energy_weight": 1.0,
+  "soc_weight": 1.0,
+  "rear_history": 1,
+  "rear_additive_limit_kw": 0.0
+ },
+ "checkpoints_used": {
+  "power": "power_best_rmse.keras",
+  "temperature": "temperature_best.keras"
+ },
+ "source_run_config_sha256": "136a8cbe0c42aa084126fbe0c1d95d4decea5982665446973b17f54208fc6801",
+ "training_arguments": {
+  "epochs": 50,
+  "lookback": 32,
+  "batch_size": 256,
+  "power_lr": 0.0003,
+  "temperature_lr": 0.001,
+  "seed": 40,
+  "patience": 15,
+  "lr_patience": 5,
+  "power_monitor": "drive-rmse",
+  "capacity_ah": 138.0,
+  "current_sign": 1,
+  "soc_target": "current-integral",
+  "energy_weight": 1.0,
+  "soc_weight": 1.0,
+  "eta_min": 0.05,
+  "eta_max": 0.995,
+  "boundary_limit_kw": 50.0,
+  "rear_history": true,
+  "rear_additive_limit_kw": 0.0,
+  "min_pack_voltage": 100.0,
+  "stationary_inflow_policy": "exclude-files",
+  "power_conflict_policy": "split",
+  "power_conflict_threshold_kw": 20.0,
+  "row_continuity_policy": "split",
+  "row_gap_limit": 10,
+  "max_train_files": null,
+  "max_val_files": null,
+  "cpu": false,
+  "require_gpu": true
+ },
+ "validation_metrics": {
+  "split": "val (never test); power domain = filtered contiguous segments, 81667 steps",
+  "rear_rmse_kw": 4.305743321047316,
+  "rear_rmse_phy_kw": 5.248895839085828,
+  "rear_reduction_vs_phy_pct": 17.968588955706444,
+  "rear_reduction_ci95_pct": [
+   16.501377930542112,
+   19.30348626146092
+  ],
+  "drive_rmse_kw": 4.477643325751769,
+  "drive_rmse_phy_kw": 5.489987339793098,
+  "rear_steady_rmse_kw": 1.7032110439333352,
+  "rear_steady_coverage_pct": 71.09848531230485,
+  "rear_transient_rmse_kw": 7.550532474293981,
+  "note": "PHY = efficiency map with network correction set to zero. steady = adjacent-step mechanical power change < 5 kW.",
+  "temperature": {
+   "rmse_front_c": 0.592,
+   "rmse_rear_c": 0.623,
+   "persistence_rmse_front_c": 0.36,
+   "persistence_rmse_rear_c": 0.444,
+   "warning": "Temperature one-step RMSE is WORSE than the previous-measurement persistence baseline on the validation pieces; do not use the temperature model without checking."
+  }
+ },
+ "input_columns": "29-column REQUIRED_COLUMNS schema (src/config.py). Power uses ts, Ubat, SOC, Spd/Trq of both motors, v_tgt, Slope, Tout_front/rear, T_Fmotor/T_Rmotor, mdot_front/rear, ags_open, Tin_*, Tout_Batt, brake pressures.",
+ "git": "see repository history; trained with the Powermodel_fast code on this branch"
+}

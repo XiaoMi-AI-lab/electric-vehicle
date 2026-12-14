@@ -1,0 +1,13 @@
+train/seg001_VEH0001_train.csv
+train/seg002_VEH0002_train.csv
+train/seg003_VEH0003_train.csv
+train/seg004_VEH0004_train.csv
+train/seg005_VEH0005_train.csv
+train/seg006_VEH0006_train.csv
+train/seg007_VEH0007_train.csv
+train/seg008_VEH0008_train.csv
+train/seg009_VEH0009_train.csv
+train/seg010_VEH0010_train.csv
+train/seg011_VEH0011_train.csv
+train/seg012_VEH0012_train.csv
+train/seg013_VEH0013_train.csv

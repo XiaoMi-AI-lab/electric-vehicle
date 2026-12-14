@@ -1,0 +1,132 @@
+{
+ "summary": {
+  "train": {
+   "files": 2,
+   "rows": 3000
+  },
+  "val": {
+   "files": 1,
+   "rows": 1000
+  },
+  "test": {
+   "files": 1,
+   "rows": 1000
+  },
+  "total_rows": 5000,
+  "vehicles": 4
+ },
+ "segments": [
+  {
+   "domain": "battery",
+   "split": "train",
+   "file": "train/seg001_VEH0001_train.csv",
+   "rows": 2681,
+   "columns": [
+    "vin",
+    "date",
+    "ts",
+    "SubCANR_HvBattActCur",
+    "TmRteIn_HvBattActPackU",
+    "sTmSigIn_Te_HvBattCellTMax",
+    "sTmSigIn_Te_HvBattCellTMin",
+    "TmRteOut_HvBattInletCooltT",
+    "TmRteOut_HvBattOutletCooltT",
+    "hvbattcellmaxsoc",
+    "hvbattcellminsoc",
+    "Pump_Heat_ActFlow",
+    "COMM_VehicleSpd",
+    "TmRteOut_AmbTEstimd"
+   ],
+   "pseudonym": "VEH0001",
+   "date_shift_days": 7,
+   "source_rows": [
+    0,
+    2681
+   ]
+  },
+  {
+   "domain": "battery",
+   "split": "train",
+   "file": "train/seg002_VEH0002_train.csv",
+   "rows": 319,
+   "columns": [
+    "vin",
+    "date",
+    "ts",
+    "SubCANR_HvBattActCur",
+    "TmRteIn_HvBattActPackU",
+    "sTmSigIn_Te_HvBattCellTMax",
+    "sTmSigIn_Te_HvBattCellTMin",
+    "TmRteOut_HvBattInletCooltT",
+    "TmRteOut_HvBattOutletCooltT",
+    "hvbattcellmaxsoc",
+    "hvbattcellminsoc",
+    "Pump_Heat_ActFlow",
+    "COMM_VehicleSpd",
+    "TmRteOut_AmbTEstimd"
+   ],
+   "pseudonym": "VEH0002",
+   "date_shift_days": 14,
+   "source_rows": [
+    0,
+    319
+   ]
+  },
+  {
+   "domain": "battery",
+   "split": "val",
+   "file": "val/seg003_VEH0003_val.csv",
+   "rows": 1000,
+   "columns": [
+    "vin",
+    "date",
+    "ts",
+    "SubCANR_HvBattActCur",
+    "TmRteIn_HvBattActPackU",
+    "sTmSigIn_Te_HvBattCellTMax",
+    "sTmSigIn_Te_HvBattCellTMin",
+    "TmRteOut_HvBattInletCooltT",
+    "TmRteOut_HvBattOutletCooltT",
+    "hvbattcellmaxsoc",
+    "hvbattcellminsoc",
+    "Pump_Heat_ActFlow",
+    "COMM_VehicleSpd",
+    "TmRteOut_AmbTEstimd"
+   ],
+   "pseudonym": "VEH0003",
+   "date_shift_days": 21,
+   "source_rows": [
+    0,
+    1000
+   ]
+  },
+  {
+   "domain": "battery",
+   "split": "test",
+   "file": "test/seg004_VEH0004_test.csv",
+   "rows": 1000,
+   "columns": [
+    "vin",
+    "date",
+    "ts",
+    "SubCANR_HvBattActCur",
+    "TmRteIn_HvBattActPackU",
+    "sTmSigIn_Te_HvBattCellTMax",
+    "sTmSigIn_Te_HvBattCellTMin",
+    "TmRteOut_HvBattInletCooltT",
+    "TmRteOut_HvBattOutletCooltT",
+    "hvbattcellmaxsoc",
+    "hvbattcellminsoc",
+    "Pump_Heat_ActFlow",
+    "COMM_VehicleSpd",
+    "TmRteOut_AmbTEstimd"
+   ],
+   "pseudonym": "VEH0004",
+   "date_shift_days": 28,
+   "source_rows": [
+    0,
+    1000
+   ]
+  }
+ ]
+}

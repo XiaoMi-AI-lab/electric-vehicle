@@ -1,7 +1,0 @@
-﻿model,split,files,rows,strata_count
-battery,test,1,1985,1
-battery,train,1,1936,1
-battery,val,1,3607,1
-powertrain,test,4,1000,4
-powertrain,train,9,2300,9
-powertrain,val,4,949,4

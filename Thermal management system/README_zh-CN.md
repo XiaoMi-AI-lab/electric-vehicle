@@ -31,21 +31,10 @@
 
 ## 2. 第一次运行和模型验证
 
-1. 在 MATLAB 中从仓库根目录运行以下命令。命令会复制初始化检查需要的两份已发布 COP 接口表，并切换到模型目录。
+1. 打开 MATLAB，将**当前文件夹**设置为热管理目录；也可以从仓库根目录运行：
 
    ```matlab
-   modelDir = fullfile(pwd, 'Thermal management system', 'vehicle_thermal_management');
-   copDir = fullfile(pwd, 'python', 'data', 'public_dataset_10k');
-   copFiles = {'COP_agent_cooling.xlsx', 'COP_agent_heating.xlsx'};
-
-   for k = 1:numel(copFiles)
-       destination = fullfile(modelDir, copFiles{k});
-       if ~isfile(destination)
-           copyfile(fullfile(copDir, copFiles{k}), destination);
-       end
-   end
-
-   cd(modelDir)
+   cd 'Thermal management system/vehicle_thermal_management'
    ```
 
 2. 初始化运行环境：
@@ -121,6 +110,6 @@
 
 候选表结构：A1 为空，第一行为带符号换热量（制冷为负、制热为正），第一列为环境温度，表格主体为 COP。
 
-已发布的 COP 接口表位于仓库的 [COP_agent_cooling.xlsx](../python/data/public_dataset_10k/COP_agent_cooling.xlsx) 和 [COP_agent_heating.xlsx](../python/data/public_dataset_10k/COP_agent_heating.xlsx)。首次运行步骤将两份表复制到模型目录，供初始化检查使用。候选表另存到结果目录。
+已发布的 COP 接口表位于热管理包的 [COP_agent_cooling.xlsx](./vehicle_thermal_management/COP_agent_cooling.xlsx) 和 [COP_agent_heating.xlsx](./vehicle_thermal_management/COP_agent_heating.xlsx)。候选表另存到结果目录。
 
 替换最终表前，需检查工况数量、COP 有限性、温度和换热量覆盖范围，以及模型验证结果。参见[验证记录](./vehicle_thermal_management/docs/TEST_REPORT.md)和[许可说明](./vehicle_thermal_management/docs/NOTICE.md)。

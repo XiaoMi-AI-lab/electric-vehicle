@@ -1,0 +1,204 @@
+{
+  "args": {
+    "scenario": "low",
+    "seed": 40,
+    "episodes": 3000,
+    "learning_starts_episodes": 83,
+    "noise_anneal_episodes": 1000.0,
+    "eval_every_episodes": 100,
+    "checkpoint_every_episodes": 250.0,
+    "algo": "ddpg",
+    "ppo_rollout_fraction": 0.25,
+    "ppo_batch_fraction": 0.25,
+    "ppo_epochs": 10,
+    "curve_every_episodes": 100.0,
+    "lagrangian": false,
+    "lag_lr": 30.0,
+    "lag_every_episodes": 100,
+    "lag_max": 1000.0,
+    "n_envs": 100,
+    "utd": 2.0,
+    "lr": 0.0003,
+    "n_steps": 1,
+    "device": "auto",
+    "control_dt": 5,
+    "soak_prob": 0.5,
+    "temp_penalty": "one_sided",
+    "energy_penalty": "net",
+    "wE_scale": 1.0,
+    "wT": 0.25,
+    "temp_reference": "expert",
+    "torque_split": "optimal",
+    "ref_at_control_dt": false,
+    "split_levels": 11,
+    "constraints": "hard",
+    "lam": 10.0,
+    "flow_levels": null,
+    "physics_only": false,
+    "hp_min_on": 120.0,
+    "hp_min_off": 180.0,
+    "hp_start_penalty": 0.8,
+    "bc_init": false,
+    "bc_episodes": 100,
+    "bc_steps": 8000,
+    "bc_lr": 0.0003,
+    "bc_batch": 1024,
+    "bc_workers": 20,
+    "bc_tolerance": 0.1,
+    "bc_only": false,
+    "output_dir": "models/ddpg_low_s40"
+  },
+  "env_kwargs": {
+    "scenario": "low",
+    "control_dt": 5,
+    "soak_prob": 0.5,
+    "temp_penalty": "one_sided",
+    "energy_penalty": "net",
+    "constraints": "hard",
+    "lam": 10.0,
+    "wE_scale": 1.0,
+    "wT": 0.25,
+    "physics_only": false,
+    "hp_limits": {
+      "min_on_s": 120.0,
+      "min_off_s": 180.0,
+      "w_start": 0.8,
+      "off_fraction": 0.5,
+      "evap_approach_K": 5.0,
+      "cond_approach_K": 5.0
+    },
+    "temp_reference": "expert",
+    "torque_split": "optimal",
+    "split_levels": 11
+  },
+  "interlocks": {
+    "flow_min_active_lpm": 4.0,
+    "ptc_on_W": 1.0,
+    "module_T_min_degC": 5.0,
+    "module_T_max_degC": 50.0
+  },
+  "scenario": {
+    "ambient": [
+      -15.0,
+      0.0
+    ],
+    "initial_temp": [
+      -10.0,
+      5.0
+    ],
+    "soc0": [
+      0.4,
+      0.9
+    ],
+    "Tbatt_tar": 5.0,
+    "temp_side": "below",
+    "motor_limit": null,
+    "wE": 0.5,
+    "wsw": 0.8,
+    "test": {
+      "Tamb_degC": -10.0,
+      "Tb0_degC": -10.0,
+      "Tc_b0_degC": -10.0,
+      "Tm0_degC": -10.0,
+      "Tc_m0_degC": -10.0,
+      "Thp0_degC": -10.0,
+      "SOC0": 0.7
+    }
+  },
+  "td3": {
+    "net_arch": [
+      512,
+      512,
+      256
+    ],
+    "learning_rate": 0.0003,
+    "buffer_size": 600000,
+    "gamma": 0.99,
+    "batch_size": 256,
+    "tau": 0.005,
+    "policy_delay": 2,
+    "target_policy_noise": 0.2,
+    "target_noise_clip": 0.5,
+    "noise_start": 0.15,
+    "noise_end": 0.0,
+    "n_steps": 1,
+    "gradient_steps": 200,
+    "learning_starts": 59760,
+    "noise_steps": 720000,
+    "total_timesteps": 2160000,
+    "steps_per_episode": 720,
+    "n_envs": 100
+  },
+  "hp_limits": {
+    "min_on_s": 120.0,
+    "min_off_s": 180.0,
+    "w_start": 0.8,
+    "off_fraction": 0.5,
+    "evap_approach_K": 5.0,
+    "cond_approach_K": 5.0
+  },
+  "validation_conditions": [
+    {
+      "Tamb_degC": -12.315977794868457,
+      "SOC0": 0.8525719183385869,
+      "Tb0_degC": -11.75632513200784,
+      "Tc_b0_degC": -12.446904190294518,
+      "Tm0_degC": -12.833975686436265,
+      "Tc_m0_degC": -12.896308457629853,
+      "Thp0_degC": -11.153904811455398
+    },
+    {
+      "Tamb_degC": -12.33970212265427,
+      "SOC0": 0.7763660485395434,
+      "Tb0_degC": -11.728562911913741,
+      "Tc_b0_degC": -13.146491053231992,
+      "Tm0_degC": -10.471853322004709,
+      "Tc_m0_degC": -10.660301480505158,
+      "Thp0_degC": -11.796218906075664
+    },
+    {
+      "Tamb_degC": -7.2726945551647235,
+      "SOC0": 0.6629084216726242,
+      "Tb0_degC": -5.969113521662443,
+      "Tc_b0_degC": -7.47917237356431,
+      "Tm0_degC": -7.9174447419096765,
+      "Tc_m0_degC": -8.161097693164088,
+      "Thp0_degC": -8.36736232779111
+    },
+    {
+      "Tamb_degC": -8.536319089733528,
+      "SOC0": 0.6974329355030264,
+      "Tb0_degC": -0.05229069291106825,
+      "Tc_b0_degC": -9.807392764497902,
+      "Tm0_degC": -3.2844714769191876,
+      "Tc_m0_degC": -4.522287983014129,
+      "Thp0_degC": -7.06903600192669
+    },
+    {
+      "Tamb_degC": -8.47030266074033,
+      "SOC0": 0.572550289333646,
+      "Tb0_degC": -5.500127443822753,
+      "Tc_b0_degC": -6.8587581814567065,
+      "Tm0_degC": 3.1193608578826932,
+      "Tc_m0_degC": 1.96193473282149,
+      "Thp0_degC": -0.8993548497253148
+    },
+    {
+      "Tamb_degC": -0.797703135305273,
+      "SOC0": 0.5569101636311851,
+      "Tb0_degC": -1.5493393824618167,
+      "Tc_b0_degC": -3.5085589057007196,
+      "Tm0_degC": 3.5067439850633306,
+      "Tc_m0_degC": -5.209872941472064,
+      "Thp0_degC": 0.4399230520067512
+    }
+  ],
+  "versions": {
+    "python": "3.10.22",
+    "numpy": "2.0.1",
+    "torch": "2.6.0+cu124",
+    "stable_baselines3": "2.7.1",
+    "gymnasium": "1.2.3"
+  },
+  "algo": "ddpg"
+}

@@ -39,12 +39,10 @@ These values are used only to verify the execution workflow, sign conventions, a
 
 Both workbooks contain no hidden rows or columns, merged cells, formulas, blank COP cells, or error values. Their axes are strictly increasing.
 
-The validation run used local copies of the released workbooks. The copies matched the repository delivery files in size and SHA-256 hash.
+The validation run used the released workbooks shipped with the thermal-management package.
 
-- [Cooling workbook](../../../python/data/public_dataset_10k/COP_agent_cooling.xlsx)
-- [Heating workbook](../../../python/data/public_dataset_10k/COP_agent_heating.xlsx)
-
-The [module setup instructions](../../README.md#2-first-run-and-model-validation) show how to prepare these local copies on a fresh checkout.
+- [Cooling workbook](../COP_agent_cooling.xlsx)
+- [Heating workbook](../COP_agent_heating.xlsx)
 
 ## 4. Conclusion
 

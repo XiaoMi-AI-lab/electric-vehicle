@@ -11,8 +11,9 @@ The repository combines two release areas:
 
 - `Thermal management system/vehicle_thermal_management/`: MATLAB/Simulink reference models for
   vehicle cooling and heating scenarios.
-- `python/`: a reproducible Python research stack with public sample data,
-  powertrain PENN, battery PENN, heat-pump COP lookup, and TD3 control.
+- `battery/`, `power/`, and `rl/`: the Python research stack, with the battery
+  PENN, the powertrain PENN, and the coupled PENN-DDPG energy-management
+  environment.
 
 This is research software. It is not production vehicle-control software and
 must not be deployed on a vehicle or used for safety-critical decisions.
@@ -32,27 +33,35 @@ must not be deployed on a vehicle or used for safety-critical decisions.
 |       |-- *.slx
 |       |-- *.m
 |       `-- results/
-`-- python/
+|-- battery/
+|   |-- README.md
+|   |-- data/
+|   |-- examples/
+|   |-- models/
+|   |-- src/
+|   `-- train.py
+|-- power/
+|   |-- README.md
+|   |-- assets/
+|   |-- data/
+|   |-- examples/
+|   |-- models/
+|   |-- src/
+|   `-- train.py
+`-- rl/
     |-- README.md
-    |-- requirements.txt
-    |-- data/
-    |-- powertrain_penn/
-    |-- battery_penn/
-    |-- heat_pump/
-    |-- reinforcement_learning/
-    |-- scripts/
-    `-- tests/
+    |-- examples/
+    |-- inputs/
+    |-- models/
+    `-- train.py
 ```
 
 Module-level documentation:
 
 - [MATLAB thermal-management models](Thermal%20management%20system/README.md)
-- [Python research stack](python/README.md)
-- [Powertrain PENN](python/powertrain_penn/README.md)
-- [Battery PENN](python/battery_penn/README.md)
-- [Heat-pump COP model](python/heat_pump/README.md)
-- [RL controller](python/reinforcement_learning/README.md)
-- [Dataset card](python/data/README.md)
+- [Battery PENN](battery/README.md)
+- [Powertrain PENN](power/README.md)
+- [RL controller](rl/README.md)
 
 ## Requirements
 
@@ -68,13 +77,14 @@ products.
 
 ### Python
 
-The PENN reproduction environment is pinned to Python 3.9 and TensorFlow 2.10.
-The RL environment can use Python 3.9 or 3.10.
+The Python environment is defined by `requirements-python.txt`. The `.keras`
+checkpoints in `battery/` and `power/` use TensorFlow 2.15, while the RL
+environment runs on PyTorch and Stable-Baselines3.
 
 Install Python dependencies from the repository root:
 
 ```bash
-python3.9 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements-python.txt
@@ -86,8 +96,7 @@ On Windows PowerShell, activate with:
 .venv\Scripts\Activate.ps1
 ```
 
-`requirements-python.txt` mirrors `python/requirements.txt` for convenient
-installation from the repository root.
+`requirements-python.txt` lists all Python dependencies for the three modules.
 
 ## Quick Start
 
@@ -108,56 +117,27 @@ outCooling = run_cooling(10);
 outHeating = run_heating(10);
 ```
 
-### Validate the Python Release
+### Run the Released PENN Models
 
 ```bash
-cd python
-python scripts/validate_repository.py
+python power/examples/predict.py --split test
+python battery/examples/predict.py --split test
 ```
 
-Expected final line:
-
-```text
-Repository validation passed.
-```
-
-### Query Heat-Pump Performance
-
-From `python/`:
+### Evaluate the PENN-DDPG Controller
 
 ```bash
-python heat_pump/run_cop.py --ambient -10 --thermal-power 800
-python heat_pump/run_cop.py --ambient 35 --thermal-power -5000
+python rl/examples/evaluate_ddpg.py --scenario low
+python rl/examples/evaluate_ddpg.py --scenario high
 ```
 
-Positive thermal power means heating; negative thermal power means cooling.
-
-### Smoke-Train the Powertrain PENN
-
-```bash
-cd python/powertrain_penn
-python scripts/train_penn.py --epochs 1 --max-train-files 1 --max-val-files 1 --save-prefix smoke_powertrain
-```
-
-### Smoke-Train the Battery PENN
-
-```bash
-cd python/battery_penn
-python scripts/train_penn.py --stage short --epochs 1 --max-train-files 1 --max-steps-per-file 20 --save-prefix smoke_battery
-```
-
-### Validate the RL Environment
-
-```bash
-cd python
-python reinforcement_learning/train_td3.py --check-only --ambient -10
-```
+`low` and `high` select the cold and hot ambient scenarios.
 
 ## Data and Artifacts
 
-The Python release includes a compact anonymized public dataset under
-`python/data/public_dataset_10k/`, plus original motor-efficiency maps and the
-CLTC/WLTC drive cycle under `python/data/model_inputs/`.
+The Python release includes a compact anonymised public dataset under
+`battery/data/` and `power/data/`, motor-efficiency maps under `power/assets/`,
+and the heat-pump and drive-cycle inputs under `rl/inputs/`.
 
 The MATLAB release includes source Simulink models, MATLAB setup and simulation
 scripts, vehicle-speed scenario data, and a compact validation workbook.
@@ -167,7 +147,7 @@ and local simulation exports are excluded by `.gitignore`.
 
 ## Known Limitations
 
-- The public Python dataset is intentionally small and supports reproducibility
+- The public sample dataset is intentionally small and supports reproducibility
   and smoke tests, not production-quality accuracy claims.
 - The reduced-order RL plant is an experimental control environment, not a
   validated digital twin.
@@ -185,7 +165,8 @@ and local simulation exports are excluded by `.gitignore`.
   [DATA_LICENSE.md](DATA_LICENSE.md).
 - Third-party and provenance information is recorded in
   [Thermal management system/vehicle_thermal_management/NOTICE.md](Thermal%20management%20system/vehicle_thermal_management/NOTICE.md)
-  and [python/NOTICE.md](python/NOTICE.md).
+  and the module documentation in `battery/README.md`, `power/README.md`, and
+  `rl/README.md`.
 
 The license files and module-level notices control over this summary.
 

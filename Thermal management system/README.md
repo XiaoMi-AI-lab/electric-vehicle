@@ -31,21 +31,10 @@ Validated environment: MATLAB R2024b, Simulink, Simscape, and Simscape Fluids. A
 
 ## 2. First run and model validation
 
-1. In MATLAB, run the following from the repository root. This copies the released COP interface workbooks required by the setup check and selects the model directory.
+1. Open MATLAB and set **Current Folder** to the thermal-management directory, or run this command from the repository root:
 
    ```matlab
-   modelDir = fullfile(pwd, 'Thermal management system', 'vehicle_thermal_management');
-   copDir = fullfile(pwd, 'python', 'data', 'public_dataset_10k');
-   copFiles = {'COP_agent_cooling.xlsx', 'COP_agent_heating.xlsx'};
-
-   for k = 1:numel(copFiles)
-       destination = fullfile(modelDir, copFiles{k});
-       if ~isfile(destination)
-           copyfile(fullfile(copDir, copFiles{k}), destination);
-       end
-   end
-
-   cd(modelDir)
+   cd 'Thermal management system/vehicle_thermal_management'
    ```
 
 2. Initialize the package:
@@ -121,6 +110,6 @@ The condition CSV is not a vehicle-speed time series. The batch runner uses the 
 
 Candidate-map layout: cell A1 is empty, the first row is signed heat flow (cooling negative, heating positive), the first column is ambient temperature, and the table body is COP.
 
-The released COP interface workbooks are tracked in the repository at [COP_agent_cooling.xlsx](../python/data/public_dataset_10k/COP_agent_cooling.xlsx) and [COP_agent_heating.xlsx](../python/data/public_dataset_10k/COP_agent_heating.xlsx). The first-run step above copies them into the model directory for the setup check. Candidate generation writes separate files under the results directory.
+The released COP interface workbooks are stored in the thermal-management package at [COP_agent_cooling.xlsx](./vehicle_thermal_management/COP_agent_cooling.xlsx) and [COP_agent_heating.xlsx](./vehicle_thermal_management/COP_agent_heating.xlsx). Candidate generation writes separate files under the results directory.
 
 Before replacing a final workbook, check the condition count, finite COP values, temperature and heat-flow coverage, and model validation. See the [validation record](./vehicle_thermal_management/docs/TEST_REPORT.md) and [license notice](./vehicle_thermal_management/docs/NOTICE.md).
